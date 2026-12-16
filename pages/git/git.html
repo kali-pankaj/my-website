@@ -2,285 +2,552 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>Git &amp; GitHub: Beginner to Advanced</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Git &amp; GitHub – Complete Syllabus</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#f6f7f4;--panel:#fff;--ink:#17202a;--mute:#5d6b78;--line:#d9ded8;--acc:#d6401f;--code:#10202e;--codeink:#cfe8d8;--ok:#1f8a5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1620;--panel:#15212d;--ink:#e6edf2;--mute:#8fa1b0;--line:#26364a;--acc:#ff6a45;--code:#08111a;--codeink:#bfe6cf;--ok:#4fd39a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1620;--panel:#15212d;--ink:#e6edf2;--mute:#8fa1b0;--line:#26364a;--acc:#ff6a45;--code:#08111a;--codeink:#bfe6cf;--ok:#4fd39a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{padding:28px 24px 8px;max-width:1100px;margin:auto;display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+header p{margin:6px 0 0;color:var(--mute);max-width:52ch}
+.tools{display:flex;gap:8px;align-items:center}
+input{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:230px}
+.tbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.bar{max-width:1100px;margin:12px auto 0;padding:0 24px}
+.track{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.bar small{color:var(--mute)}
+main{max-width:1100px;margin:16px auto 40px;padding:0 24px;display:grid;grid-template-columns:260px 1fr;gap:28px}
+nav{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow:auto;padding-left:14px;border-left:2px solid var(--line)}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 8px 7px 14px;position:relative;color:var(--mute);border-radius:6px;font-size:.93rem}
+nav button::before{content:"";position:absolute;left:-23px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+nav button:hover{color:var(--ink)}
+nav button.on{color:var(--ink);font-weight:700;background:var(--panel)}
+nav button.on::before{background:var(--acc);border-color:var(--acc)}
+nav button.full::before{background:var(--ok);border-color:var(--ok)}
+nav .bonus{color:var(--acc)}
+h2{margin:0 0 4px;font-size:1.6rem}
+.sub{color:var(--mute);margin:0 0 16px}
+.t{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.t>button{width:100%;display:flex;justify-content:space-between;gap:10px;align-items:center;background:none;border:0;padding:12px 16px;text-align:left;font-weight:500}
+.t>button .ck{color:var(--ok);font-size:.85rem;white-space:nowrap}
+.t.open{border-color:var(--acc)}
+.t.open>button{font-weight:700}
+.b{padding:0 16px 16px;display:none}
+.t.open .b{display:block;animation:o .2s}
+@keyframes o{from{opacity:0;transform:translateY(-4px)}}
+.b p{margin:0 0 10px}
+.b pre{margin:0 0 12px;background:var(--code);color:var(--codeink);border-radius:8px;padding:12px 14px;overflow-x:auto;font:400 .85rem/1.55 "JetBrains Mono",ui-monospace,monospace}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.88rem}
+.row .mk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.tag{font-size:.75rem;color:var(--acc);border:1px solid var(--acc);border-radius:20px;padding:0 8px;margin-left:8px;font-weight:500}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:0 0 18px}
+.st{flex:1 1 140px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.st small{color:var(--mute);display:block;font-size:.78rem}
+.st code{display:block;margin-top:4px;color:var(--ok);font:600 .8rem "JetBrains Mono",monospace}
+.ar{align-self:center;width:28px;height:3px;background:var(--line);position:relative;overflow:hidden}
+.ar:after{content:"";position:absolute;inset:0;width:10px;background:var(--acc);animation:mv 2.4s infinite}
+@keyframes mv{from{transform:translateX(-12px)}to{transform:translateX(30px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:760px){main{grid-template-columns:1fr}nav{position:static;display:flex;overflow-x:auto;border:0;padding:0;gap:4px;max-height:none}nav button{width:auto;white-space:nowrap;border:1px solid var(--line);padding:6px 12px}nav button::before{display:none}input{width:150px}}
+</style>
 </head>
 <body>
-<header class="top"><b><i>git</i> &amp; GitHub</b><div id="bar" role="progressbar" aria-label="Progress"><span></span></div><span id="pct" class="m">0%</span><button class="ic" id="th" aria-label="Toggle theme">◐</button></header>
+<header>
+ <div><h1>Git &amp; GitHub <span>from zero to CI/CD</span></h1>
+ <p>For future DevOps engineers, Linux admins and developers. Pick a part, click a topic, read it, then try the example in your Ubuntu terminal.</p></div>
+ <div class="tools"><input id="q" type="search" placeholder="Search all topics" aria-label="Search all topics"><button class="tbtn" id="th" aria-label="Toggle theme">Theme</button></div>
+</header>
+<div class="bar"><div class="track"><i id="pg"></i></div><small id="pt"></small></div>
+<main><nav id="nav" aria-label="Course parts"></nav><section id="c" aria-live="polite"></section></main>
+<script>
+const P=[
+["Part 1: Git Fundamentals","What is Git?|What is Version Control System (VCS)?|What is Centralized VCS?|What is Distributed VCS?|Git vs GitHub|Why do DevOps Engineers use Git?|Git Architecture|Git Workflow|Git Installation on Ubuntu|Git Version Check"],
+["Part 2: Git Configuration","git config|git config --global|git config --local|git config --system|git config --list|git config --global user.name|git config --global user.email|Configure default branch|Configure Git editor|Configure Git aliases|Configure Linux system time for Git"],
+["Part 3: Git Basic Commands","git init|git status|git add|git add .|git commit|git log|git log --oneline|git show|git diff|git diff --staged|git rm|git mv|git restore|git clean|git reset"],
+["Part 4: Repository Management","What is a repository?|Local repository|Remote repository|Create Git repository|Clone repository|Fork repository|git clone|git remote|git remote -v|git remote add|git remote remove|git remote rename|git remote set-url"],
+["Part 5: Git Branching","What is a branch?|Why use branches?|Main branch|Master branch|Feature branch|Developer branch|Create branch|List branches|Switch branch|Rename branch|Delete branch|Merge branch|git switch|git checkout|git branch -d|git branch -D"],
+["Part 6: Merge & Conflicts","What is Git merge?|Fast-forward merge|Three-way merge|git merge|git merge --no-ff|Merge conflicts|Why merge conflicts happen|How to resolve merge conflicts|Abort merge|Merge multiple branches|Merge feature branches into main|Best practices for merging"],
+["Part 7: Remote & Upstream","What is origin?|What is upstream?|What is tracking branch?|Local vs remote branches|git push|git pull|git fetch|git push -u origin main|git branch --set-upstream-to|git branch -vv|git remote show origin|git push origin main|git pull origin main|git push --set-upstream|Diverging branches|Non-fast-forward errors"],
+["Part 8: GitHub Complete Course","What is GitHub?|Create GitHub account|Create repository|Public vs Private repository|Upload project to GitHub|Connect local repository to GitHub|HTTPS authentication|SSH authentication|Generate SSH keys|Add SSH key to GitHub|GitHub Personal Access Token|README.md|.gitignore|GitHub releases|GitHub tags|GitHub repository settings"],
+["Part 9: Advanced Git","git rebase|git rebase -i|git cherry-pick|git stash|git stash pop|git stash list|git tag|git revert|git reset --soft|git reset --mixed|git reset --hard|git reflog|git bisect|git blame|git archive|git worktree|git submodule"],
+["Part 10: Collaboration & Teams","What is team collaboration?|Developer 1 and Developer 2 workflow|Team repository management|Fork and pull request|Create pull request (PR)|Review pull request|Approve pull request|Request changes|Resolve review comments|Protect main branch|Branch protection rules|Code review|Team merge strategy|Manage multiple developers"],
+["Part 11: GitHub Actions & CI/CD","What is CI/CD?|What is GitHub Actions?|GitHub Actions architecture|Workflow YAML file|Events and triggers|Jobs and steps|Runners|GitHub Actions secrets|Environment variables|Build automation|Docker image build|Docker Hub push|Automated testing|Deployment automation|GitHub Actions with AWS"],
+["Part 12: Security & Best Practices","Git credentials management|SSH authentication|Protect sensitive information|Remove passwords from Git history|Git hooks|Pre-commit hooks|Signed commits|Signed tags|GPG keys|Git security best practices|Commit message conventions|Repository backup"],
+["Part 13: Real-Time Projects","Project 1=Create your first Git repository|Project 2=Upload Linux shell scripts to GitHub|Project 3=Create and manage 5 branches|Project 4=Practice merge conflicts|Project 5=Developer01 and Developer02 collaboration|Project 6=Fork and Pull Request|Project 7=Rebase and cherry-pick practice|Project 8=Git stash and recovery|Project 9=Docker project version control|Project 10=GitHub Actions CI/CD pipeline"],
+["Part 14: 📘 Command Bible – Daily Driver",[
+ [`git init`,`Initialize repo; --bare for central repo, --initial-branch=main sets default branch`],
+ [`git clone --depth 1 <url>`,`Shallow clone, faster CI/CD; --single-branch for default branch only`],
+ [`git status -sb`,`Short status with upstream ahead/behind counts`],
+ [`git add -A`,`Stage all changes incl. deletions; -p for interactive staging`],
+ [`git commit --amend -m "new msg"`,`Edit last commit; --no-edit keeps message; --author fixes author`],
+ [`git commit -am "msg"`,`Stage tracked files and commit; skips untracked files`],
+ [`git mv old new`,`Move/rename a file while preserving history`],
+ [`git rm --cached file`,`Stop tracking, keep locally; add to .gitignore (removes accidental secrets)`],
+ [`git branch -vv`,`Tracking branches with ahead/behind counts; check before pull/push`],
+ [`git push origin --delete feature/login`,`Delete remote branch after merge; -d for local`],
+ [`git merge --squash feature`,`Squash feature commits into one; keeps main clean`],
+ [`git merge --no-ff feature`,`Force a merge commit; preserves feature context`],
+ [`git branch -m old-name new-name`,`Rename locally, then git push origin -u new-name and delete old remote`],
+ [`git branch --sort=-committerdate`,`Branches by most recent commit`],
+ [`git branch --merged | grep -v "\\*" | xargs git branch -d`,`Delete all merged branches after a release`],
+ [`git remote prune origin`,`Remove stale remote-tracking branches`],
+ [`git push --force-with-lease`,`Safe force push; never plain --force on shared branches`],
+ [`git fetch --all --prune`,`Fetch all remotes, clean stale refs, no merge`],
+ [`git pull --rebase --autostash`,`Rebase on pull, auto-stash dirty tree; linear history`],
+ [`git remote set-url origin new-url`,`Change remote URL (moved repo, HTTPS to SSH)`],
+ [`git push -u origin HEAD`,`Push current branch and set upstream`],
+ [`git config --global pull.rebase true`,`Rebase by default on git pull`],
+ [`git add -p`,`Stage hunks interactively`],
+ [`git add -u`,`Stage modified and deleted tracked files only`],
+ [`git add -N file`,`Intent-to-add: make a new file visible to git diff`],
+ [`git restore --staged file`,`Unstage a file, keep edits`],
+ [`git reset -p`,`Interactively unstage hunks`],
+ [`git diff --staged`,`Review exactly what will be committed`],
+ [`git log --since="2 weeks ago" --oneline`,`Filter by date; also --until, --author, --grep`],
+ [`git diff HEAD~3..HEAD --stat`,`Summary of last 3 commits; --name-only for file list`],
+ [`git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset'`,`Colored custom log for daily review`],
+ [`git diff branch1..branch2 -- file.txt`,`Compare one file between branches`],
+ [`git log -S "function_name" --source`,`Pickaxe: commits that added/removed a string`],
+ [`git blame -L 10,20 file.txt`,`Who changed lines 10-20; -C detects moved code`],
+ [`git restore --source=HEAD~2 file.txt`,`Restore file from 2 commits ago`],
+ [`git revert -m 1 <merge-commit>`,`Revert a merge (pick parent); safe for public branches`],
+ [`git reset --soft HEAD~1`,`Undo commit, keep changes staged`],
+ [`git reset --mixed HEAD~1`,`Undo commit and unstage; default reset`],
+ [`git reset --hard ORIG_HEAD`,`Undo a destructive reset or merge`],
+ [`git checkout HEAD~3 -- file.txt`,`Restore file from 3 commits ago (older syntax)`]
+],"bible"],
+["Part 15: 📘 Command Bible – Recovery & Advanced",[
+ [`git stash -u`,`Include untracked files; -a adds ignored files`],
+ [`git stash push -m "WIP auth" -- src/auth/`,`Stash one directory with a message`],
+ [`git stash show -p stash@{0}`,`View stash diff before applying`],
+ [`git stash branch new-branch stash@{1}`,`Create a branch from a stash`],
+ [`git stash drop $(git stash list | grep "WIP" | head -1 | cut -d: -f1)`,`Drop first stash matching a pattern`],
+ [`git tag -a v2.0 <commit> -m "release notes"`,`Annotated tag (recommended for releases)`],
+ [`git push origin --tags --force`,`Overwrite remote tags (only if necessary; prefer delete + recreate)`],
+ [`git tag -l "v1.*"`,`List tags by pattern`],
+ [`git describe --tags --abbrev=0`,`Latest tag, for CI/CD versioning`],
+ [`git push origin :refs/tags/v1.0`,`Delete remote tag, then git tag -d v1.0 locally`],
+ [`git submodule add -b main <url> libs/shared`,`Track a branch; avoids detached HEAD`],
+ [`git submodule update --init --recursive --remote`,`Update all to latest on tracked branch`],
+ [`git submodule status --recursive`,`Show submodule hashes; debug mismatches`],
+ [`git submodule foreach 'git checkout main && git pull'`,`Run a command in each submodule`],
+ [`git submodule deinit -f -- libs/shared`,`Remove fully (also delete .git/modules, stage deletion)`],
+ [`git config --global submodule.recurse true`,`Recurse automatically on pull, diff, etc.`],
+ [`git worktree add -b hotfix ../project-hotfix main`,`New worktree and branch; hotfix without stashing`],
+ [`git worktree list --porcelain`,`Machine-readable list for scripting`],
+ [`git worktree remove ../project-hotfix --force`,`Force remove, then git worktree prune`],
+ [`git worktree add --detach ../temp-branch HEAD~3`,`Inspect an old commit without a branch`],
+ [`git rebase -i HEAD~5`,`Squash, reword, reorder or drop the last 5 commits`],
+ [`git rebase --onto main feature~3 feature`,`Move a range of commits onto another base`],
+ [`git rebase --continue`,`Resume after fixing a conflict`],
+ [`git rebase --abort`,`Cancel and return to the pre-rebase state`],
+ [`git rebase -i --autosquash main`,`Auto-order fixup! and squash! commits`],
+ [`git rebase --exec 'npm test' main`,`Run tests after every replayed commit`],
+ [`git rebase --rebase-merges main`,`Keep merge commits while rebasing`],
+ [`.git/hooks/pre-commit`,`Lint, format, scan secrets; non-zero exit aborts`],
+ [`.git/hooks/commit-msg`,`Validate message format (Conventional Commits, Jira ID)`],
+ [`.git/hooks/pre-push`,`Run tests before push`],
+ [`.git/hooks/pre-receive (server-side)`,`Enforce branch policy, block force-push on main`],
+ [`git config --global core.hooksPath ~/.git-hooks`,`Share hooks across repos; version-control them`],
+ [`git hooks --list (Git 2.36+)`,`List available hooks in this Git version`],
+ [`git lfs track "*.psd" --lockable`,`Track PSDs with locking; prevents concurrent edits`],
+ [`git lfs migrate import --include="*.zip" --everything`,`Move ALL branches and tags to LFS; rewrites history`],
+ [`git lfs ls-files --all --long`,`All LFS files with sizes`],
+ [`git lfs prune --verify-remote`,`Delete old LFS files after checking the remote`],
+ [`git lfs fetch --all --recent`,`Download all LFS files, not just current checkout`],
+ [`git lfs status`,`LFS files modified locally`],
+ [`git reflog --date=local`,`Reflog with local timestamps`],
+ [`git reset --hard HEAD@{2.minutes.ago}`,`Restore state from 2 minutes ago`],
+ [`git reflog expire --expire=30.days --all`,`Keep reflog 30 days; reduces .git size`],
+ [`git show HEAD@{2025-12-01 09:00:00}`,`View commit at a specific time; good for audits`],
+ [`git reflog show --all`,`Reflog for all refs (branches, stash, etc.)`],
+ [`git cherry-pick A..B --no-commit`,`Pick a range without auto-commit; review first`],
+ [`git filter-repo --path secrets.txt --invert-paths`,`Remove a sensitive file; faster, safer than filter-branch`],
+ [`git bisect start --term-old=v1.0 --term-new=v2.0`,`Custom bisect terms between two versions`],
+ [`git grep -n "TODO" $(git rev-list --all) -- '*.js'`,`Search every commit for a pattern in JS files`],
+ [`git shortlog -sn --no-merges --all`,`Contributor stats across ALL branches`],
+ [`git archive --format=zip --output=deploy.zip main -- . ':!.github'`,`Snapshot excluding CI folders, for deployment`],
+ [`git rev-list --count main..feature`,`Commits in feature not yet in main`],
+ [`git fsck --lost-found`,`Recover dangling commits after a force push`]
+],"bible"],
+["Part 16: 📘 Command Bible – DevOps & CI/CD",[
+ [`git push --follow-tags`,`Push commits and annotated tags; CI triggers on tags`],
+ [`git describe --tags --abbrev=0`,`Latest tag; Makefile: VERSION=$(git describe --tags)`],
+ [`git rev-parse --short HEAD`,`Short hash; docker tag app:$(git rev-parse --short HEAD)`],
+ [`git clean -xfd`,`Remove ignored and untracked files before CI build`],
+ [`git diff --name-only origin/main...HEAD`,`Files changed in a PR; run relevant tests only`],
+ [`git log -1 --pretty=%B`,`Last commit message; extract release notes`],
+ [`git fetch --depth=1 origin pull/$PR_ID/head:pr-$PR_ID`,`Fetch a PR for testing before merge`],
+ [`git ls-tree -r main --name-only | xargs wc -l`,`Count lines of code; DevOps metrics`],
+ [`git fsck --full --strict`,`Full repo verification; find corruption early`],
+ [`git gc --aggressive --prune=now`,`Shrink repo after history rewrite`],
+ [`git maintenance start`,`Background maintenance (Git 2.31+)`],
+ [`git repack -ad --depth=250 --window=250`,`Optimize packs; faster fetch/clone`],
+ [`git verify-commit HEAD`,`Check GPG signature`],
+ [`git bugreport --format=zip`,`Collect system info for a bug report (Git 2.31+)`],
+ [`GIT_TRACE=1 git pull`,`Trace what Git does internally`],
+ [`git config --global alias.lg "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit"`,`Pretty log alias: git lg`],
+ [`git config --global alias.unstage 'reset HEAD --'`,`git unstage file.txt`],
+ [`git config --global alias.last 'log -1 HEAD'`,`git last shows latest commit`],
+ [`git config --global alias.tree 'log --graph --pretty=oneline --abbrev-commit --all'`,`Tree view of all branches`],
+ [`git config --global alias.undo 'reset --soft HEAD^'`,`Undo last commit, keep changes`],
+ [`git config --global core.excludesfile ~/.gitignore_global`,`Global ignore (.DS_Store, Thumbs.db)`],
+ [`git config --global init.defaultBranch main`,`Default branch name for new repos`],
+ [`git commit -S -m "signed commit"`,`GPG-sign; verify with git log --show-signature`],
+ [`git config --global user.signingkey <KEY_ID>`,`Default signing key; pair with commit.gpgSign true`],
+ [`git tag -s v1.0 -m "signed tag"`,`Signed tag for supply-chain security`],
+ [`git verify-commit <commit>`,`Verify signature; CI check`],
+ [`git config --global gpg.format ssh`,`Sign with SSH keys instead of GPG (Git 2.34+)`],
+ [`git remote add upstream <fork-source-url>`,`Track the original repo from your fork`],
+ [`git fetch upstream && git merge upstream/main`,`Sync your fork with the original`],
+ [`gh repo fork --clone`,`Fork and clone in one step`],
+ [`gh pr create --fill --draft`,`Open a draft PR using commit messages`],
+ [`gh pr checkout 42`,`Check out a teammate's PR locally for review`],
+ [`gh pr review --approve`,`Approve a pull request from the terminal`],
+ [`gh pr merge --squash --delete-branch`,`Squash-merge and clean up the branch`],
+ [`gh pr checks --watch`,`Watch required checks until they finish`],
+ [`git config --global fetch.prune true`,`Always prune stale remote branches on fetch`],
+ [`cat .git/HEAD`,`See which branch HEAD points to`],
+ [`git rev-parse --show-toplevel`,`Print the repository root path`],
+ [`git check-ignore -v file`,`Which .gitignore rule ignores a file`],
+ [`git ls-files --others --exclude-standard`,`List untracked, non-ignored files`],
+ [`git ls-files -ci --exclude-standard`,`Tracked files that now match .gitignore`],
+ [`git count-objects -vH`,`Repository size and object counts`],
+ [`gh workflow run ci.yml`,`Trigger a workflow_dispatch run`],
+ [`gh run list --limit 5`,`Recent workflow runs and status`],
+ [`gh run watch`,`Follow a run live`],
+ [`gh run view --log-failed`,`Logs of failed steps only`],
+ [`gh run rerun --failed`,`Re-run only the failed jobs`],
+ [`gh secret set API_KEY`,`Store an encrypted Actions secret`],
+ [`act -j test`,`Run a workflow job locally (nektos/act)`],
+ [`git config --global --add safe.directory /workspace`,`Fix dubious-ownership errors in CI containers`],
+ [`git ls-remote origin HEAD`,`Check remote head without cloning; polling triggers`],
+ [`git fetch --tags --force`,`Make sure tags exist before versioning builds`],
+ [`docker push registry/app:$(git rev-parse --short HEAD)`,`Push an image tagged with the commit SHA`],
+ [`terraform fmt -check`,`Fail the pipeline on unformatted infrastructure code`],
+ [`ansible-playbook -i inventory site.yml --check --diff`,`Dry-run configuration changes`],
+ [`kubectl rollout status deploy/app`,`Wait for a deployment to finish`]
+],"bible"],
+["Part 17: Practical Projects","Project 1 – Personal Repository=Create a GitHub repository, add a README, .gitignore, meaningful commits, branches and tags.|Project 2 – Team Collaboration=Simulate a team using branches, pull requests, code reviews and merge-conflict resolution.|Project 3 – GitHub Actions CI=Create a workflow that runs tests or validates files whenever code is pushed or a pull request is opened.|Project 4 – Jenkins + GitHub + Docker=Connect a GitHub repository to Jenkins and build a Docker image automatically after a code change.|Project 5 – Hooks + Conventional Commits (added)=Add pre-commit and commit-msg hooks with a shared hooksPath, then enforce the same checks in CI.","proj"],
+["Part 18: 6-Week Learning Plan","Week 1=Git basics, setup and essential commands (Parts 1–3).|Week 2=Branching, merging and conflict resolution (Parts 4–6).|Week 3=GitHub, remotes, SSH and collaboration (Parts 7–8, 10).|Week 4=Advanced commands, rebase, reset, revert and recovery (Parts 9, 12).|Week 5=GitHub Actions and Git hooks (Part 11).|Week 6=Complete the practical projects and integrate Git with Jenkins and Docker.","plan"],
+["Part 19: Job-Ready Checklist","Create and manage repositories independently.|Use branches and resolve merge conflicts.|Push, pull and fetch from remote repositories.|Work with pull requests and code reviews.|Configure SSH authentication securely.|Recover from common Git mistakes.|Write a basic GitHub Actions workflow.|Connect a Git repository to a Jenkins pipeline.","check"],
+["Part 20: Cheat Sheet","git init=Initialize repository|git clone=Download repository|git status=Check repository status|git add .=Stage all changes|git commit -m \"message\"=Save changes|git push=Upload changes|git pull=Download and integrate changes|git fetch=Download remote updates|git branch=Manage branches|git switch=Switch branches|git merge=Merge branches|git rebase=Reapply commits on another base|git stash=Temporarily save changes|git cherry-pick=Apply a specific commit|git revert=Undo changes with a new commit|git reflog=View reference history","cheat"],
+["Part 21: Learning Sequence","1. Git Fundamentals=Learn the ideas first.|2. Git Configuration=Set your name, email and editor.|3. Basic Commands=init, add, commit, log.|4. Git Branching=Work in parallel safely.|5. Merge & Conflict=Combine work and fix clashes.|6. Remote & Upstream=Push, pull and track.|7. GitHub=Host your repositories.|8. SSH Authentication=Log in with keys.|9. Team Collaboration=PRs and reviews.|10. Advanced Git=Rebase, stash, reflog.|11. GitHub Actions=Automate workflows.|12. CI/CD Projects=Build a real pipeline.","seq"],
+["Part 22: Official Resources","Git Official Documentation=https://git-scm.com/doc|GitHub Documentation=https://docs.github.com|Git Interactive Tutorial=https://learngitbranching.js.org","res"],
+["Part 23: Bonus: Added Topics","git commit --amend|git restore --staged|git log --graph|git pull --rebase|git switch -c|git diff between branches|.gitattributes|Conventional Commits|git shortlog|git grep|git config credential.helper|git fetch --prune|GitHub CLI (gh)|Git Flow vs Trunk-based|git sparse-checkout|git maintenance & gc"]
+];
 
-<section class="hero">
-<h1>Git &amp; GitHub – Complete Syllabus</h1>
-<p>Beginner to Advanced · DevOps-focused learning roadmap. Tick off each commit as you learn it. Items marked <span class="tg">+ added</span> go beyond the original syllabus.</p>
-<div class="flow m" aria-label="Git areas">
+const D={
+"What is Git?":"Git is a free, open-source distributed version control system created by Linus Torvalds in 2005. It records snapshots of your project so you can go back in time, compare changes and work with others without overwriting each other.§git --version\nmkdir demo && cd demo\ngit init",
+"What is Version Control System (VCS)?":"A VCS tracks every change to files over time. It answers: who changed what, when and why, and lets you restore any older version.§# Without VCS: report_final_v2_REAL.docx\n# With VCS:\ngit log --oneline",
+"What is Centralized VCS?":"One central server holds the full history; developers check files out from it (SVN, CVS). If the server is down, nobody can commit or view history.§svn checkout https://server/repo\nsvn commit -m \"fix\"",
+"What is Distributed VCS?":"Every developer has a full copy of the repository and history. You can commit offline, and any clone is a complete backup (Git, Mercurial).§git clone https://github.com/user/repo.git\ngit log   # full history, no network",
+"Git vs GitHub":"Git is the tool that runs on your computer. GitHub is a website that hosts Git repositories and adds pull requests, issues and Actions. GitLab and Bitbucket are alternatives.§git commit -m \"works offline\"   # Git\ngit push origin main           # sends to GitHub",
+"Why do DevOps Engineers use Git?":"Infrastructure code, scripts, Dockerfiles and pipelines all live in Git. It gives audit history, safe rollbacks, code review and triggers automation (CI/CD, GitOps).§git revert HEAD    # roll back a bad deploy safely\ngit push           # pipeline starts",
+"Git Architecture":"Three areas: Working Directory (your files), Staging Area/Index (what goes in the next commit) and Repository (.git folder with committed history). Remote repositories sit on servers.§echo hi > a.txt   # working dir\ngit add a.txt      # staging\ngit commit -m \"a\"  # repository",
+"Git Workflow":"Edit files, stage with add, save with commit, share with push, get others' work with pull.§git status\ngit add .\ngit commit -m \"Add login page\"\ngit push",
+"Git Installation on Ubuntu":"Install from the apt repository.§sudo apt update\nsudo apt install git -y",
+"Git Version Check":"Confirms Git is installed and shows its version.§git --version",
+"git config":"Reads and writes Git settings. Settings have three levels: system, global, local.§git config user.name \"Asha\"",
+"git config --global":"Applies to your Linux user, stored in ~/.gitconfig.§git config --global core.autocrlf input",
+"git config --local":"Applies only to the current repository, stored in .git/config. Overrides global.§git config --local user.email \"work@company.com\"",
+"git config --system":"Applies to all users on the machine, stored in /etc/gitconfig. Needs sudo.§sudo git config --system core.editor vim",
+"git config --list":"Shows every active setting and where it comes from.§git config --list --show-origin",
+"git config --global user.name":"The name stamped on every commit you make.§git config --global user.name \"Asha Kumar\"",
+"git config --global user.email":"The email stamped on commits. Use the same email as your GitHub account so commits link to you.§git config --global user.email \"asha@example.com\"",
+"Configure default branch":"Sets the branch name created by git init (modern standard is main).§git config --global init.defaultBranch main",
+"Configure Git editor":"Chooses the editor opened for commit messages and rebases.§git config --global core.editor nano",
+"Configure Git aliases":"Short names for long commands.§git config --global alias.st status\ngit config --global alias.lg \"log --oneline --graph --all\"\ngit st",
+"Configure Linux system time for Git":"Commit timestamps come from the system clock. Wrong time or timezone gives confusing history, so set it correctly.§timedatectl\nsudo timedatectl set-timezone Asia/Kolkata\nsudo timedatectl set-ntp true",
+"git init":"Creates a new, empty repository by adding a hidden .git folder.§mkdir app && cd app\ngit init",
+"git status":"Shows changed, staged and untracked files and the current branch. Run it often.§git status -s",
+"git add":"Moves changes into the staging area so they go into the next commit.§git add app.py",
+"git add .":"Stages all changes in the current folder and below.§git add .",
+"git commit":"Saves the staged snapshot permanently with a message.§git commit -m \"Add health check endpoint\"",
+"git log":"Shows commit history, newest first.§git log -n 5",
+"git log --oneline":"Compact history: short hash plus message.§git log --oneline",
+"git show":"Displays one commit's message and changes.§git show HEAD\ngit show a1b2c3d",
+"git diff":"Shows unstaged changes compared with the last commit or index.§git diff",
+"git diff --staged":"Shows what is staged and will go into the next commit.§git diff --staged",
+"git rm":"Deletes a file and stages the deletion.§git rm old.txt\ngit rm --cached secret.env   # untrack, keep file",
+"git mv":"Renames or moves a file and stages it.§git mv a.txt docs/a.txt",
+"git restore":"Discards working-tree changes or unstages files.§git restore app.py\ngit restore --staged app.py",
+"git clean":"Removes untracked files. Preview first, it cannot be undone.§git clean -n\ngit clean -fd",
+"git reset":"Moves the branch pointer and can unstage changes. Modes: soft, mixed, hard.§git reset HEAD~1",
+"What is a repository?":"A project folder plus its full history, stored in the hidden .git directory.§ls -a   # shows .git",
+"Local repository":"A repository stored on your own machine inside the .git folder. You can commit, branch and read history without any network.§git init\ngit log",
+"Remote repository":"A repository hosted on a server such as GitHub. You push to it and pull from it to share work with others.§git push origin main\ngit pull",
+"Create Git repository":"Use git init for a new local repo, or create one on GitHub and clone it.§git init myapp\n# or\ngh repo create myapp --public",
+"Clone repository":"Download a full copy of a remote repository, history included.§git clone https://github.com/git/git.git",
+"Fork repository":"A fork is your own copy of someone else's repo on GitHub. You push to the fork and open a pull request to the original.§gh repo fork --clone",
+"git clone":"Copies a remote repo, sets origin and checks out the default branch.§git clone git@github.com:user/repo.git myfolder",
+"git remote":"Lists the names of remote connections.§git remote",
+"git remote -v":"Lists remotes with their fetch and push URLs.§git remote -v",
+"git remote add":"Connects your local repo to a remote.§git remote add origin https://github.com/user/repo.git",
+"git remote remove":"Disconnects a remote from the local repository without deleting it on the server.§git remote remove origin",
+"git remote rename":"Renames a remote connection, e.g. origin to upstream.§git remote rename origin upstream",
+"git remote set-url":"Changes a remote's URL, for example from HTTPS to SSH.§git remote set-url origin git@github.com:user/repo.git",
+"What is a branch?":"A lightweight movable pointer to a commit. Branches let you work on features without touching main.§git branch",
+"Why use branches?":"Branches let several people work on different features at once without breaking main. Work stays isolated until it is reviewed and merged.§git switch -c feature/login",
+"Main branch":"The primary branch, usually named main. It holds the deployable state of the project.§git switch main",
+"Master branch":"The older default name for the primary branch. New repositories should use main instead.§git config --global init.defaultBranch main",
+"Feature branch":"A short-lived branch for one feature, created from main and merged back when it is done.§git switch -c feature/user-signup",
+"Developer branch":"A personal or per-developer branch used to isolate work in progress from everyone else.§git switch -c dev/asha",
+"Create branch":"Make a new branch at the current commit.§git branch feature-login",
+"List branches":"Shows local branches; -a adds remote ones and -vv shows tracking information.§git branch -a\ngit branch -vv",
+"Switch branch":"Move to another branch.§git switch feature-login",
+"Rename branch":"Renames the current branch; push -u afterwards and delete the old remote branch.§git branch -m old-name new-name",
+"Delete branch":"Removes a branch locally; -d only if merged, -D forces.§git branch -d feature/login",
+"Merge branch":"Combines another branch's commits into the current branch.§git switch main\ngit merge feature/login",
+"git switch":"Modern command for changing branches (clearer than checkout).§git switch main\ngit switch -c new-branch",
+"git checkout":"Older all-in-one command: switch branches or restore files.§git checkout main",
+"git branch -d":"Safely deletes a branch only if it is already merged.§git branch -d feature-login",
+"git branch -D":"Force-deletes a branch even if unmerged. Work may be lost.§git branch -D experiment",
+"What is Git merge?":"merge joins two branch histories. Git finds the common ancestor and combines the changes into the current branch.§git switch main\ngit merge feature-login",
+"Fast-forward merge":"When main has not moved, Git just advances its pointer. No merge commit.§git switch main\ngit merge feature",
+"Three-way merge":"When both branches have new commits, Git combines them using their common ancestor and creates a merge commit.§git merge feature   # creates a merge commit",
+"git merge":"Brings another branch's changes into the current branch.§git switch main\ngit merge feature-login",
+"git merge --no-ff":"Always creates a merge commit, preserving the fact a feature branch existed.§git merge --no-ff feature-login",
+"Merge conflicts":"Happen when two branches change the same lines. Git pauses and marks the file.§<<<<<<< HEAD\nport=80\n=======\nport=8080\n>>>>>>> feature",
+"Why merge conflicts happen":"When two branches edit the same lines of the same file, Git cannot decide which version to keep and marks the file for you.§git merge feature   # CONFLICT in config.txt",
+"How to resolve merge conflicts":"Open the file, keep the right lines, delete the markers, then stage and commit.§git status\nnano config.txt   # edit\ngit add config.txt\ngit commit",
+"Abort merge":"Cancels a merge in progress and returns to the pre-merge state.§git merge --abort",
+"Merge multiple branches":"Merge them one at a time into main, resolving conflicts after each merge.§git switch main\ngit merge feature-a\ngit merge feature-b",
+"Merge feature branches into main":"The normal flow: finish on the feature branch, switch to main, merge, then delete the feature branch.§git switch main\ngit merge --no-ff feature-login\ngit branch -d feature-login",
+"Best practices for merging":"Keep branches short-lived, pull main before merging, review the diff, and run tests after every merge.§git pull --rebase origin main\ngit merge --no-ff feature",
+"What is origin?":"The default name Git gives the remote you cloned from.§git remote -v",
+"What is upstream?":"The remote branch your local branch is linked to (also the original repo when you fork).§git remote add upstream https://github.com/original/repo.git",
+"What is tracking branch?":"A local branch linked to a remote branch. Once set, git push and git pull work with no arguments.§git branch -vv",
+"Local vs remote branches":"Local branches live in your repo; remote-tracking branches like origin/main mirror the server and update on fetch.§git branch -a",
+"git push":"Uploads local commits to a remote branch.§git push",
+"git pull":"fetch plus merge: downloads and integrates remote changes.§git pull",
+"git fetch":"Downloads remote changes without changing your files. Safe to run anytime.§git fetch origin\ngit log HEAD..origin/main",
+"git push -u origin main":"Pushes and sets the upstream so later you can just type git push/pull.§git push -u origin main",
+"git branch --set-upstream-to":"Links an existing local branch to a remote branch.§git branch --set-upstream-to=origin/main main",
+"git branch -vv":"Lists branches with their upstream and ahead/behind counts.§git branch -vv",
+"git remote show origin":"Shows remote URLs, tracking branches and which branches would be pushed or pulled.§git remote show origin",
+"git push origin main":"Explicit push of the main branch to the origin remote.§git push origin main",
+"git pull origin main":"Explicit pull of main from origin.§git pull origin main",
+"git push --set-upstream":"Same as -u: push and record the upstream in one step.§git push --set-upstream origin feature/login",
+"Diverging branches":"Local and remote both have new, different commits. Integrate with merge or rebase.§git pull --rebase origin main",
+"Non-fast-forward errors":"Push rejected because the remote has commits you lack. Pull (or rebase) first, then push.§git pull --rebase\ngit push",
+"What is GitHub?":"A cloud platform for hosting Git repositories with collaboration features: pull requests, issues, Actions, Pages and security tools.§https://github.com",
+"Create GitHub account":"Sign up at github.com with an email, then enable two-factor authentication.§https://github.com/signup",
+"Create repository":"Use the + button or gh repo create; give it a name, visibility and an optional README.§gh repo create my-app --public --source=. --push",
+"Public vs Private repository":"Public repos are visible to everyone; private repos are limited to you and invited collaborators.§gh repo create my-app --private",
+"Upload project to GitHub":"Initialise Git, add the files, commit, add the remote and push.§git init\ngit add .\ngit commit -m \"Initial commit\"\ngit remote add origin git@github.com:user/repo.git\ngit push -u origin main",
+"Connect local repository to GitHub":"Add the GitHub URL as a remote and push the branch with -u.§git remote add origin git@github.com:user/repo.git\ngit push -u origin main",
+"HTTPS authentication":"Push over https:// and authenticate with a Personal Access Token instead of a password.§git clone https://github.com/user/repo.git\ngit push   # username + token",
+"SSH authentication":"Use an SSH key instead of a password. Faster, and no token expiry.§ssh-keygen -t ed25519 -C \"you@example.com\"\nssh -T git@github.com",
+"Generate SSH keys":"Creates a key pair. Keep the private key secret; share only the .pub file.§ssh-keygen -t ed25519 -C \"asha@example.com\"\ncat ~/.ssh/id_ed25519.pub",
+"Add SSH key to GitHub":"Paste your public key in Settings, SSH and GPG keys, New SSH key. Then test.§ssh -T git@github.com",
+"GitHub Personal Access Token":"A token replaces your password for HTTPS pushes. Create it in Settings, Developer settings, with minimal scopes.§git push   # username, then paste token as password",
+".gitignore":"Lists files Git must not track: secrets, builds, logs.§echo \".env\\nnode_modules/\\n*.log\" > .gitignore",
+"README.md":"The front page of your repo: what it does, how to install and use it.§# My App\nRun: ./start.sh",
+"GitHub releases":"A release packages a tag with notes and downloadable assets.§gh release create v1.0.0 --notes \"First release\"",
+"GitHub tags":"Named markers on specific commits, typically versions.§git tag v1.0.0\ngit push origin v1.0.0",
+"GitHub repository settings":"Controls visibility, collaborators, branch rules, secrets and Actions.§Settings > Branches > Add rule",
+"git rebase":"Replays your commits on top of another base for a linear history. Never rebase shared commits.§git switch feature\ngit rebase main",
+"git rebase -i":"Interactive rebase: squash, reword, reorder or drop recent commits.§git rebase -i HEAD~3",
+"git cherry-pick":"Copies one specific commit onto the current branch.§git cherry-pick a1b2c3d",
+"git stash":"Shelves uncommitted changes so you can switch tasks with a clean tree.§git stash push -m \"wip login\"",
+"git stash pop":"Re-applies the latest stash and removes it from the list.§git stash pop",
+"git stash list":"Shows all saved stashes.§git stash list",
+"git tag":"Creates, lists or deletes tags.§git tag -a v1.0 -m \"First release\"\ngit tag",
+"git revert":"Undoes a commit by adding a new opposite commit. Safe for shared history.§git revert a1b2c3d",
+"git reset --soft":"Moves HEAD back but keeps changes staged.§git reset --soft HEAD~1",
+"git reset --mixed":"Default. Moves HEAD back and unstages changes, keeping files.§git reset --mixed HEAD~1",
+"git reset --hard":"Moves HEAD back and DELETES all changes in files. Dangerous.§git reset --hard HEAD~1",
+"git reflog":"Log of where HEAD has been. Your safety net to recover lost commits.§git reflog\ngit reset --hard HEAD@{2}",
+"git bisect":"Binary-searches history to find the commit that introduced a bug.§git bisect start\ngit bisect bad\ngit bisect good v1.0",
+"git blame":"Shows who last changed each line of a file.§git blame app.py",
+"git archive":"Exports a snapshot of the repo as zip or tar, without .git.§git archive --format=zip -o release.zip HEAD",
+"git worktree":"Checks out another branch in a separate folder at the same time.§git worktree add ../hotfix hotfix-branch",
+"git submodule":"Embeds another repository inside yours at a pinned commit.§git submodule add https://github.com/user/lib.git libs/lib",
+"What is team collaboration?":"Several developers share one repository, working on separate branches and merging through reviewed pull requests.§git switch -c feature/asha\ngit push -u origin feature/asha\ngh pr create --fill",
+"Developer 1 and Developer 2 workflow":"Each developer works on their own branch, pushes, opens a PR, gets a review and merges.§# Dev 1\ngit switch -c feature/login\ngit push -u origin feature/login\n# Dev 2 reviews with: gh pr review 12 --approve",
+"Team repository management":"One owner per area, protected main, required reviews and CI checks, and clear branch naming.§Settings > Branches > Require PR + status checks",
+"Fork and pull request":"Fork copies a repo to your account. You push changes to your fork, then open a pull request to the original.§git clone git@github.com:you/repo.git\ngit switch -c fix-typo\ngit push -u origin fix-typo",
+"Create pull request (PR)":"A request to merge your branch into another, with discussion and review.§gh pr create --title \"Add login\" --body \"Closes #12\"",
+"Review pull request":"Read the diff, run it locally if needed, and leave comments or approve.§gh pr diff 12\ngh pr checkout 12",
+"Approve pull request":"Approve the PR so it can be merged once checks pass.§gh pr review --approve",
+"Request changes":"Ask the author to fix something before merging.§gh pr review --request-changes --body \"Please add tests\"",
+"Resolve review comments":"Address each comment, push the fix and mark the thread resolved.§git add .\ngit commit -m \"fix: address review comments\"\ngit push",
+"Protect main branch":"Block direct pushes to main so every change goes through a pull request.§Settings > Branches > Add rule > Require pull request reviews",
+"Branch protection rules":"Settings that block direct pushes to main and require reviews and passing checks before merging.§Settings > Branches > Add rule > Require pull request + status checks",
+"Code review":"A second pair of eyes on the diff catches bugs, style issues and design problems.§gh pr view 12 --comments",
+"Team merge strategy":"Pick one method for the team: merge commits, squash or rebase. Squash keeps main linear.§gh pr merge --squash --delete-branch",
+"Manage multiple developers":"Use CODEOWNERS, small PRs and short-lived branches to keep merges easy.§echo '/src/ @team-dev' > .github/CODEOWNERS",
+"What is CI/CD?":"Continuous Integration: build and test every push. Continuous Delivery/Deployment: release automatically after tests pass.§push > build > test > deploy",
+"What is GitHub Actions?":"GitHub's built-in automation. Workflows run on events such as push or pull request.§.github/workflows/ci.yml",
+"GitHub Actions architecture":"Workflows in .github/workflows contain jobs that run on runners as a sequence of steps, triggered by events.§.github/workflows/ci.yml\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest",
+"Workflow YAML file":"A YAML file describing when to run and what jobs to execute.§name: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo \"Hello CI\"",
+"Events and triggers":"The 'on:' key chooses triggers: push, pull_request, schedule, workflow_dispatch.§on:\n  push:\n    branches: [main]\n  schedule:\n    - cron: \"0 2 * * *\"",
+"Jobs and steps":"Jobs run in parallel on separate runners by default; steps inside a job run in order.§jobs:\n  build:\n    steps:\n      - run: npm ci\n  test:\n    needs: build\n    steps:\n      - run: npm test",
+"Runners":"The machines that execute jobs: GitHub-hosted (ubuntu-latest, windows-latest) or self-hosted.§runs-on: ubuntu-latest",
+"GitHub Actions secrets":"Encrypted values (tokens, passwords) stored in repo settings, used as ${{ secrets.NAME }}.§- run: docker login -u ${{ secrets.DH_USER }} -p ${{ secrets.DH_TOKEN }}",
+"Environment variables":"Values available to steps, set at workflow, job or step level via env:.§env:\n  NODE_ENV: production\n- run: echo $NODE_ENV",
+"Build automation":"Checkout, install dependencies and build on every push.§- uses: actions/checkout@v4\n- run: npm ci && npm run build",
+"Docker image build":"A workflow step that builds your image from the Dockerfile.§- run: docker build -t myuser/app:${{ github.sha }} .",
+"Docker Hub push":"Logs in and pushes the built image to Docker Hub.§- run: docker push myuser/app:${{ github.sha }}",
+"Automated testing":"Run the test suite on every push and pull request.§- run: npm test",
+"Deployment automation":"Deploy after tests pass on main, ideally behind an environment approval.§if: github.ref == 'refs/heads/main'\n- run: ./deploy.sh\n  environment: production",
+"GitHub Actions with AWS":"Authenticate with OIDC instead of storing AWS keys, then run aws commands.§permissions:\n  id-token: write\n- uses: aws-actions/configure-aws-credentials@v4\n  with:\n    role-to-assume: arn:aws:iam::123:role/gha\n    aws-region: ap-south-1",
+"Git credentials management":"Cache or store HTTPS credentials so you are not asked every push. Prefer SSH keys or a credential manager.§git config --global credential.helper 'cache --timeout=3600'\ngit config --global credential.helper store",
+"Protect sensitive information":"Never commit passwords, keys or .env files. Use .gitignore, environment variables and secret managers.§echo \".env\" >> .gitignore\ngit rm --cached .env",
+"Remove passwords from Git history":"Deleting the file is not enough, it stays in history. Rotate the secret first, then rewrite history.§pip install git-filter-repo\ngit filter-repo --path .env --invert-paths",
+"Git hooks":"Scripts in .git/hooks that run on events such as commit or push.§ls .git/hooks",
+"Pre-commit hooks":"Run checks (lint, secret scan) before a commit is created. Fail the hook to block the commit.§#!/bin/sh\n# .git/hooks/pre-commit\nbash -n script.sh || exit 1",
+"Signed commits":"Cryptographically sign commits so GitHub shows a Verified badge.§git commit -S -m \"signed change\"",
+"Signed tags":"Sign release tags so consumers can verify the code came from you.§git tag -s v1.0 -m \"signed release\"\ngit verify-tag v1.0",
+"GPG keys":"GPG keys let you sign commits and tags; GitHub shows a Verified badge.§gpg --full-generate-key\ngpg --list-secret-keys --keyid-format long\ngit config --global user.signingkey <KEY_ID>",
+"Git security best practices":"Never commit secrets, enable 2FA, use SSH or tokens with expiry, sign commits, scan for secrets and keep dependencies updated.§gitleaks detect --source .\ngh secret set API_KEY",
+"Commit message conventions":"Short imperative subject (under 50 chars), blank line, then why. Teams often use Conventional Commits.§feat: add login endpoint\nfix: handle empty config",
+"Repository backup":"Mirror clone copies every branch and tag.§git clone --mirror git@github.com:user/repo.git",
+"git commit --amend":"Rewrites the last commit: fix its message or add forgotten files. Only before pushing.§git add forgot.txt\ngit commit --amend -m \"Better message\"",
+"git restore --staged":"Unstages a file but keeps your edits.§git restore --staged app.py",
+"git log --graph":"Draws branches and merges as ASCII art.§git log --oneline --graph --all --decorate",
+"git pull --rebase":"Pulls by replaying your commits on top, avoiding extra merge commits.§git pull --rebase origin main",
+"git switch -c":"Creates a branch and switches to it in one step.§git switch -c feature-search",
+"git diff between branches":"Compare two branches or commits.§git diff main..feature",
+".gitattributes":"Per-path rules: line endings, diff drivers, large file handling (Git LFS).§*.sh text eol=lf\n*.psd filter=lfs",
+"Conventional Commits":"A message format (feat, fix, docs, chore) that enables automatic changelogs and versioning.§feat(auth): add SSH login\nfix(api): null check",
+"git shortlog":"Summarises commits per author.§git shortlog -sn",
+"git grep":"Fast text search across tracked files.§git grep -n \"TODO\"",
+"git config credential.helper":"Caches or stores HTTPS credentials so you are not asked every time.§git config --global credential.helper 'cache --timeout=3600'",
+"git fetch --prune":"Removes local references to branches deleted on the remote.§git fetch --prune",
+"GitHub CLI (gh)":"Official command-line tool for GitHub: log in, create repos, PRs and issues from the terminal.§gh auth login\ngh repo create demo --public --source=. --push",
+"Git Flow vs Trunk-based":"Git Flow uses long-lived develop and release branches. Trunk-based uses short branches merged into main daily, which suits CI/CD best.§main <- short-lived feature branches (hours to 2 days)",
+"git sparse-checkout":"Check out only some folders of a huge repo.§git sparse-checkout set docs/",
+"git maintenance & gc":"Cleans and compresses the repository to keep it fast.§git gc\ngit maintenance start"
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cur=0,done={},open=null;
+try{done=JSON.parse(localStorage.getItem("gitdone")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("gitdone",JSON.stringify(done))}catch(e){}};
+
+const typeOf=i=>P[i][2]||"";
+const items=i=>{
+  const p=P[i];
+  if(Array.isArray(p[1])) return p[1].map(a=>({t:a[0],d:a[1]}));
+  return p[1].split("|").map(r=>{const k=r.indexOf("=");return k>0?{t:r.slice(0,k),d:r.slice(k+1)}:{t:r}});
+};
+function info(it,pi){
+  const type=typeOf(pi);
+  if(type==="bible") return [it.d||"", it.t];
+  if(type==="cheat") return [it.d||"", it.t];
+  if(type==="res")   return ["", it.d||""];
+  if(type==="proj")  return [it.d||"", ""];
+  if(type==="plan")  return [it.d||"", ""];
+  if(type==="seq")   return [it.d||"", ""];
+  if(type==="check") return ["", ""];
+  if(it.d!==undefined) return [it.d, ""];
+  const v=D[it.t];if(v){const a=v.split("§");return[a[0],a[1]||""]}
+  if(/^git /.test(it.t))return ["Part of the Git command set. Check every option on your own machine with the built-in help.","git help "+it.t.split(" ")[1]+"\n$ "+it.t];
+  return ["Key concept in this part. Read the topics above and below it, then practise it in the matching real-time project.",""];
+}
+const FLOW=`<div class="flow" aria-label="Git areas">
 <div class="st"><small>Working directory</small><code>edit files</code></div><div class="ar"></div>
 <div class="st"><small>Staging area</small><code>git add</code></div><div class="ar"></div>
 <div class="st"><small>Local repository</small><code>git commit</code></div><div class="ar"></div>
 <div class="st"><small>Remote (GitHub)</small><code>git push</code></div>
-</div>
-</section>
+</div>`;
 
-<div class="tools"><input id="q" type="search" placeholder="Search topics, commands, tools…" aria-label="Search"><button class="ic" id="ea">Expand all</button><button class="ic" id="ca">Collapse all</button></div>
-<div class="legend">Click any command to copy it. <span class="tg">+ added</span> = extra topics.</div>
+function nav(){$("#nav").innerHTML=P.map((p,i)=>{
+  const n=items(i),d=n.filter(x=>done[i+":"+x.t]).length;
+  return `<button data-i="${i}" class="${i==cur?"on ":""}${d==n.length&&n.length?"full ":""}${typeOf(i)==="bible"?"bonus":""}">${esc(p[0])}</button>`;
+}).join("")}
 
-<main>
-<div class="rail" id="topics"></div>
+function prog(){
+  let a=0,d=0;
+  P.forEach((p,i)=>{
+    if(typeOf(i)==="bible")return;
+    items(i).forEach(x=>{a++;if(done[i+":"+x.t])d++});
+  });
+  $("#pg").style.width=a?(d/a*100):0;
+  $("#pt").textContent=d+" of "+a+" topics learned";
+}
 
-<h2 class="s" id="bible">🔥 The complete Git &amp; DevOps command bible</h2>
-<p style="color:var(--mu);margin:0 0 12px">Every command a master needs: submodules, hooks, reflog, worktree, LFS, bisect and real-world CI/CD patterns. Click a command to copy it. The search box above filters this section too.</p>
-<div class="ch2" id="bchips" style="margin-bottom:14px"></div><div id="bbody"></div>
-<h2 class="s" id="projects">Practical projects</h2>
-<div class="grid" id="pj"></div>
+function card(it,i){
+  const type=typeOf(i);
+  const [e,x]=info(it,i);
+  const key=i+":"+it.t;
+  const bonus=(type!=="bible"&&i===P.length-1);
+  let body="";
+  if(type==="res"){
+    body+=`<p><a href="${esc(x)}" target="_blank" rel="noopener">${esc(x)}</a></p>`;
+  } else if(e){
+    body+=`<p>${esc(e)}</p>`;
+  }
+  if(x && type!=="bible" && type!=="res") body+=`<pre>${esc(x)}</pre>`;
+  body+=`<div class="row">`;
+  if(x) body+=`<button data-cp="${esc(key)}">${type==="bible"?"Copy command":"Copy example"}</button>`;
+  body+=`<button class="mk${done[key]?" on":""}" data-mk="${esc(key)}">${done[key]?"Learned":"Mark as learned"}</button>`;
+  body+=`</div>`;
+  return `<div class="t${open===key?" open":""}"><button data-k="${esc(key)}" aria-expanded="${open===key}"><span>${esc(it.t)}${bonus?'<span class="tag">added</span>':""}</span><span class="ck">${done[key]?"Learned":""}</span></button><div class="b">${body}</div></div>`;
+}
 
-<h2 class="s" id="plan">6-week learning plan</h2>
-<div class="grid" id="wk"></div>
+function view(){
+  const q=$("#q").value.trim().toLowerCase();
+  let h="";
+  if(q){
+    let n=0;
+    P.forEach((p,i)=>items(i).forEach(it=>{
+      if((it.t+" "+(it.d||"")).toLowerCase().includes(q)){h+=card(it,i);n++}
+    }));
+    h=`<h2>Search results</h2><p class="sub">${n} topic${n===1?"":"s"} match "${esc(q)}".</p>`+(h||"<p>Nothing matched. Try a command name like rebase or stash.</p>");
+  } else {
+    const t=typeOf(cur);
+    let sub=items(cur).length+" topics";
+    if(t==="bible") sub+=" · click a command to read it and copy it.";
+    else if(cur===P.length-1) sub+=". Extra topics added beyond the original syllabus.";
+    else sub+=". Click a topic to open it.";
+    h=`<h2>${esc(P[cur][0])}</h2><p class="sub">${sub}</p>`;
+    if(cur===0) h+=FLOW;
+    h+=items(cur).map(it=>card(it,cur)).join("");
+  }
+  $("#c").innerHTML=h;
+}
 
-<h2 class="s" id="check">Job-ready checklist</h2>
-<div id="ck"></div>
+function all(){nav();prog();view()}
 
-<div class="tip"><b>Practice tip:</b> Use a Linux terminal and make small commits every day. Build the projects yourself instead of only memorizing commands.</div>
-</main>
-<footer>Git &amp; GitHub – Complete Syllabus · Beginner to Advanced · DevOps-focused</footer>
-<div id="toast" role="status"></div>
-
-<script>
-const T=[
-["Git Fundamentals",["What is version control","Why Git is used","Git vs GitHub","Distributed version control","Installing Git on Linux, Windows and macOS","Configuring username and email","Understanding the working directory, staging area and repository"],
-["git --version","git config --global user.name 'Your Name'","git config --global user.email 'you@example.com'","git config --list --show-origin"],
-["Config levels: system, global, local","Default branch name (init.defaultBranch main)","Aliases for long commands","GitHub vs GitLab vs Bitbucket"]],
-["Essential Git Commands",["git init","clone","status","add","commit","log","diff","show","rm","mv","restore","clean","Commit messages","Inspecting changes before committing"],
-["git init","git clone https://github.com/user/repo.git","git status -sb","git add -p","git commit -m 'feat: add login page'","git log --oneline --graph --all","git diff --staged","git show HEAD","git restore --staged file.txt","git clean -n"],
-["Conventional Commits (feat, fix, docs)","git blame and git grep","git commit --amend","git mv vs plain rename"]],
-["Repository Concepts",["Repository structure",".git directory","Tracked and untracked files","Staging and committing",".gitignore","README.md","Licensing basics","Viewing commit history","Comparing versions"],
-["ls .git","git ls-files","echo 'node_modules/' >> .gitignore","git diff v1.0 v2.0","git log -p -- file.txt"],
-[".gitattributes and line endings","Global gitignore file","Choosing a license: MIT, Apache-2.0, GPL","Empty folders with .gitkeep"]],
-["Branching",["Creating, listing, switching, renaming and deleting branches","Branch naming conventions","Merging branches","Resolving merge conflicts","Understanding HEAD and detached HEAD"],
-["git switch -c feature/login","git branch -a","git branch -m old-name new-name","git branch -d feature/login","git merge feature/login","git switch --detach HEAD~2"],
-["Naming prefixes: feature/, bugfix/, hotfix/","Conflict markers explained","git merge --abort","git mergetool"]],
-["Remote Repositories",["git remote","fetch","pull","push","Tracking branches","Upstream branches","origin","Handling rejected pushes","Keeping local and remote branches synchronized"],
-["git remote -v","git remote add origin git@github.com:user/repo.git","git fetch --all --prune","git pull --rebase","git push -u origin main","git branch -vv"],
-["git push --force-with-lease","git remote set-url","Pruning stale remote branches","Multiple remotes (origin and upstream)"]],
-["GitHub Fundamentals",["Creating repositories","Public vs private repositories","README files","Issues","Discussions","Releases","Tags","Milestones","Repository settings","Basic project documentation"],
-["gh repo create my-app --public","gh issue create","git tag -a v1.0.0 -m 'First release'","git push origin --tags","gh release create v1.0.0"],
-["Issue and pull request templates","Labels and GitHub Projects","GitHub Pages","CODEOWNERS, CONTRIBUTING.md, SECURITY.md","Semantic versioning (MAJOR.MINOR.PATCH)","GitHub CLI (gh)"]],
-["Authentication and Security",["HTTPS authentication with Personal Access Tokens","SSH key generation and setup","Testing SSH access","Credential management","Secret handling","Avoiding passwords or tokens in source code"],
-["ssh-keygen -t ed25519 -C 'you@example.com'","eval \"$(ssh-agent -s)\"","ssh-add ~/.ssh/id_ed25519","ssh -T git@github.com","git config --global credential.helper cache"],
-["Fine-grained tokens and expiry","Two-factor authentication","Signed commits (GPG or SSH)","Secret scanning and push protection","gitleaks / pre-commit secret checks","Leaked a secret? Revoke first, then clean history","~/.ssh/config for multiple accounts"]],
-["Advanced Git Commands",["git stash","cherry-pick","rebase","reset","revert","reflog","bisect","tag","archive","worktree","Safe recovery methods","Difference between reset and revert"],
-["git stash push -u -m 'wip'","git stash pop","git cherry-pick abc1234","git reset --soft HEAD~1","git revert HEAD","git reflog","git bisect start","git archive -o app.zip HEAD","git worktree add ../hotfix hotfix"],
-["reset --soft vs --mixed vs --hard","git restore --source=HEAD~1 file","Submodules","Sparse checkout","Git LFS for large files"]],
-["Merge and Rebase",["Fast-forward and three-way merges","Merge conflicts","Interactive rebase","Squashing commits","Rebasing feature branches","When not to rewrite shared history"],
-["git merge --no-ff feature","git rebase main","git rebase -i HEAD~3","git rebase --abort","git commit --fixup abc1234"],
-["Golden rule: never rebase shared branches","Squash merge on GitHub","autosquash with fixup commits","git rerere (reuse conflict fixes)"]],
-["Team Collaboration and Workflows",["Forks and pull requests","Code reviews","Review comments","Protected branches","Required checks","Git Flow","GitHub Flow","Trunk-based development"],
-["git remote add upstream https://github.com/org/repo.git","git fetch upstream","gh pr create --fill","gh pr checkout 42"],
-["Draft pull requests","Branch rulesets","CODEOWNERS review rules","Merge methods: merge, squash, rebase","Feature flags for trunk-based work","Keeping PRs small"]],
-["GitHub Actions – CI/CD Basics",["Workflow YAML","Events and triggers","Jobs and steps","Runners","Actions","Environment variables","Secrets","Artifacts","Caching","Running automated tests or builds on push and pull request"],
-["# .github/workflows/ci.yml\nname: CI\non: [push, pull_request]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: npm ci && npm test"],
-["Matrix builds","Reusable workflows","Environments and approvals","OIDC login to cloud (no stored keys)","Dependabot for actions","Pin third-party actions to a commit SHA"]],
-["Git Hooks",["Client-side and server-side hooks","pre-commit and commit-msg hooks","Formatting and validation checks","Using hooks responsibly in team projects"],
-["ls .git/hooks","chmod +x .git/hooks/pre-commit","git config core.hooksPath .githooks","git commit --no-verify"],
-["pre-commit framework","Husky and commitlint","Hooks are not cloned: share via hooksPath","CI as the backstop for skipped hooks"]],
-["Troubleshooting",["Undoing changes safely","Recovering deleted commits","Resolving conflicts","Fixing wrong remote URLs","Handling authentication errors","Rejected pushes","Accidental commits","Recovering with reflog"],
-["git restore file.txt","git reset --hard ORIG_HEAD","git reflog && git branch rescue abc1234","git remote set-url origin git@github.com:user/repo.git","git pull --rebase && git push"],
-["Permission denied (publickey)","File over 100 MB rejected","Remove a committed file with git filter-repo","CRLF vs LF line endings","git fsck for lost objects"]],
-["Git in DevOps",["Using Git repositories with Jenkins, Docker, Ansible, Terraform, Kubernetes and AWS workflows","Store application code and infrastructure definitions in version control","Trigger automated build, test and deployment pipelines"],
-["docker build -t app:$(git rev-parse --short HEAD) .","terraform plan","ansible-playbook site.yml --check","kubectl apply -f k8s/"],
-["GitOps with Argo CD or Flux","Webhooks that trigger Jenkins","Jenkinsfile stored in the repo","Tag images with commit SHA","Ignore .terraform and use remote state","Branch-to-environment mapping","Secrets via Vault or AWS Secrets Manager"]]
-];
-const P=[["Project 1 – Personal Repository","Create a GitHub repository, add a README, .gitignore, meaningful commits, branches and tags."],["Project 2 – Team Collaboration","Simulate a team using branches, pull requests, code reviews and merge-conflict resolution."],["Project 3 – GitHub Actions CI","Create a workflow that runs tests or validates files whenever code is pushed or a pull request is opened."],["Project 4 – Jenkins + GitHub + Docker","Connect a GitHub repository to Jenkins and build a Docker image automatically after a code change."],["Project 5 – Hooks + Conventional Commits (added)","Add pre-commit and commit-msg hooks with a shared hooksPath, then enforce the same checks in CI.",1]];
-const W=[["Week 1","Git basics, setup and essential commands.",[1,2,3]],["Week 2","Branching, merging and conflict resolution.",[4,9]],["Week 3","GitHub, remotes, SSH and collaboration.",[5,6,7,10]],["Week 4","Advanced commands, rebase, reset, revert and recovery.",[8,9,13]],["Week 5","GitHub Actions and Git hooks.",[11,12]],["Week 6","Complete the practical projects and integrate Git with Jenkins and Docker.",[14]]];
-const C=["Create and manage repositories independently.","Use branches and resolve merge conflicts.","Push, pull and fetch from remote repositories.","Work with pull requests and code reviews.","Configure SSH authentication securely.","Recover from common Git mistakes.","Write a basic GitHub Actions workflow.","Connect a Git repository to a Jenkins pipeline."];
-let S={};try{S=JSON.parse(localStorage.getItem("gitsyl")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("gitsyl",JSON.stringify(S))}catch(e){}};
-const $=s=>document.querySelector(s),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
-const hash=i=>{let h=(i+1)*2654435761>>>0;return h.toString(16).slice(0,7).padStart(7,"a")};
-function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove("on"),1400)}
-const root=$("#topics");
-T.forEach((t,i)=>{
- const c=el("section","c");c.id="t"+(i+1);
- const h=el("button","hd");h.setAttribute("aria-expanded","false");
- h.append(el("span","sha m",hash(i)),el("span","n",(i+1)+". "+t[0]),el("span","ch","▶"));
- const b=el("div","bd");
- b.append(el("h4",0,"What you will learn"));const a=el("div","ch2");t[1].forEach(x=>a.append(el("span",0,x)));b.append(a);
- b.append(el("h4",0,"Commands to practice"));t[2].forEach(x=>{const m=el("button","cm m",x);m.onclick=()=>{try{navigator.clipboard.writeText(x)}catch(e){}toast("Copied")};b.append(m)});
- b.append(el("h4",0,"Added: extra topics"));const d=el("div","ch2");t[3].forEach(x=>d.append(el("span","ad m",x)));b.append(d);
- const dn=el("label","dn");const cb=el("input");cb.type="checkbox";cb.checked=!!S["t"+i];
- cb.onchange=()=>{S["t"+i]=cb.checked;c.classList.toggle("done",cb.checked);save();prog()};
- dn.append(cb,el("span",0,"Mark as learned"));b.append(dn);
- c.classList.toggle("done",cb.checked);
- h.onclick=()=>{const o=c.classList.toggle("open");h.setAttribute("aria-expanded",o)};
- c.append(h,b);c._s=(t[0]+t[1].join(" ")+t[2].join(" ")+t[3].join(" ")).toLowerCase();root.append(c)});
-P.forEach(p=>{const k=el("div","k pj"+(p[2]?" add":""));k.append(el("h3",0,p[0]),el("p",0,p[1]));$("#pj").append(k)});
-W.forEach(w=>{const k=el("div","k wk");k.append(el("h3",0,w[0]),el("p",0,w[1]));const l=el("p");l.style.marginTop="8px";w[2].forEach(n=>{const a=el("a","m","topic "+n);a.href="#t"+n;a.onclick=()=>{$("#t"+n).classList.add("open")};l.append(a)});k.append(l);$("#wk").append(k)});
-C.forEach((x,i)=>{const r=el("label","ck"+(S["c"+i]?" on":""));const cb=el("input");cb.type="checkbox";cb.checked=!!S["c"+i];cb.onchange=()=>{S["c"+i]=cb.checked;r.classList.toggle("on",cb.checked);save();prog()};r.append(cb,el("span",0,x));$("#ck").append(r)});
-function prog(){const n=T.length+C.length;let d=0;T.forEach((_,i)=>S["t"+i]&&d++);C.forEach((_,i)=>S["c"+i]&&d++);const p=Math.round(d/n*100);$("#bar span").style.width=p+"%";$("#pct").textContent=p+"%";$("#bar").setAttribute("aria-valuenow",p)}
-prog();
-$("#q").oninput=e=>{const v=e.target.value.toLowerCase().trim();root.querySelectorAll(".c").forEach(c=>{const m=!v||c._s.includes(v);c.style.display=m?"":"none";if(v&&m)c.classList.add("open")})};
-$("#ea").onclick=()=>root.querySelectorAll(".c").forEach(c=>c.classList.add("open"));
-$("#ca").onclick=()=>root.querySelectorAll(".c").forEach(c=>c.classList.remove("open"));
-$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
-const B=[
-["📘","Basics","Fundamental Git Commands (Daily Driver)",0,String.raw`git init :: Initialize repo; --bare for central repo, --initial-branch=main sets default branch
-git clone --depth 1 <url> :: Shallow clone, faster CI/CD; --single-branch for default branch only
-git status -sb :: Short status with upstream ahead/behind counts
-git add -A :: Stage all changes incl. deletions; -p for interactive staging
-git commit --amend -m "new msg" :: Edit last commit; --no-edit keeps message; --author fixes author
-git commit -am "msg" :: Stage tracked files and commit; skips untracked files
-git mv old new :: Move/rename a file while preserving history
-git rm --cached file :: Stop tracking, keep locally; add to .gitignore (removes accidental secrets)`],
-["🌿","Branching","Branching & Merging (GitHub Flow, GitFlow)",0,String.raw`git branch -vv :: Tracking branches with ahead/behind counts; check before pull/push
-git push origin --delete feature/login :: Delete remote branch after merge; -d for local
-git merge --squash feature :: Squash feature commits into one; keeps main clean
-git merge --no-ff feature :: Force a merge commit; preserves feature context
-git branch -m old-name new-name :: Rename locally, then git push origin -u new-name and delete old remote
-git branch --sort=-committerdate :: Branches by most recent commit
-git branch --merged | grep -v "\*" | xargs git branch -d :: Delete all merged branches after a release`],
-["🌐","Remote","Remote & Collaboration (Team Workflows)",0,String.raw`git remote prune origin :: Remove stale remote-tracking branches
-git push --force-with-lease :: Safe force push; never plain --force on shared branches
-git fetch --all --prune :: Fetch all remotes, clean stale refs, no merge
-git pull --rebase --autostash :: Rebase on pull, auto-stash dirty tree; linear history
-git remote set-url origin new-url :: Change remote URL (moved repo, HTTPS to SSH)
-git push -u origin HEAD :: Push current branch and set upstream
-git config --global pull.rebase true :: Rebase by default on git pull`],
-["📌","Staging","Staging Area (added)",1,String.raw`git add -p :: Stage hunks interactively
-git add -u :: Stage modified and deleted tracked files only
-git add -N file :: Intent-to-add: make a new file visible to git diff
-git restore --staged file :: Unstage a file, keep edits
-git reset -p :: Interactively unstage hunks
-git diff --staged :: Review exactly what will be committed`],
-["🔍","Diff & Log","Diff & Log Inspection (Debugging)",0,String.raw`git log --since="2 weeks ago" --oneline :: Filter by date; also --until, --author, --grep
-git diff HEAD~3..HEAD --stat :: Summary of last 3 commits; --name-only for file list
-git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' :: Colored custom log for daily review
-git diff branch1..branch2 -- file.txt :: Compare one file between branches
-git log -S "function_name" --source :: Pickaxe: commits that added/removed a string
-git blame -L 10,20 file.txt :: Who changed lines 10-20; -C detects moved code`],
-["⏪","Undo/Reset","Undo, Reset & Recovery Mastery",0,String.raw`git restore --source=HEAD~2 file.txt :: Restore file from 2 commits ago
-git revert -m 1 <merge-commit> :: Revert a merge (pick parent); safe for public branches
-git reset --soft HEAD~1 :: Undo commit, keep changes staged
-git reset --mixed HEAD~1 :: Undo commit and unstage; default reset
-git reset --hard ORIG_HEAD :: Undo a destructive reset or merge
-git checkout HEAD~3 -- file.txt :: Restore file from 3 commits ago (older syntax)`],
-["📦","Stash","Stash (Context Switching Like a Pro)",0,String.raw`git stash -u :: Include untracked files; -a adds ignored files
-git stash push -m "WIP auth" -- src/auth/ :: Stash one directory with a message
-git stash show -p stash@{0} :: View stash diff before applying
-git stash branch new-branch stash@{1} :: Create a branch from a stash
-git stash drop $(git stash list | grep "WIP" | head -1 | cut -d: -f1) :: Drop first stash matching a pattern`],
-["🏷️","Tags","Tagging & Release Engineering",0,String.raw`git tag -a v2.0 <commit> -m "release notes" :: Annotated tag (recommended for releases)
-git push origin --tags --force :: Overwrite remote tags (⚠️ only if necessary; prefer delete + recreate)
-git tag -l "v1.*" :: List tags by pattern
-git describe --tags --abbrev=0 :: Latest tag, for CI/CD versioning
-git push origin :refs/tags/v1.0 :: Delete remote tag, then git tag -d v1.0 locally`],
-["🔗","Submodules","Submodules (Microservices & Shared Libs)",0,String.raw`git submodule add -b main <url> libs/shared :: Track a branch; avoids detached HEAD
-git submodule update --init --recursive --remote :: Update all to latest on tracked branch
-git submodule status --recursive :: Show submodule hashes; debug mismatches
-git submodule foreach 'git checkout main && git pull' :: Run a command in each submodule
-git submodule deinit -f -- libs/shared :: Remove fully (also delete .git/modules, stage deletion)
-git config --global submodule.recurse true :: Recurse automatically on pull, diff, etc.`],
-["🌳","Worktree","Git Worktree (Parallel Development)",0,String.raw`git worktree add -b hotfix ../project-hotfix main :: New worktree and branch; hotfix without stashing
-git worktree list --porcelain :: Machine-readable list for scripting
-git worktree remove ../project-hotfix --force :: Force remove, then git worktree prune
-git worktree add --detach ../temp-branch HEAD~3 :: Inspect an old commit without a branch`],
-["🔄","Rebase","Rebase (added)",1,String.raw`git rebase -i HEAD~5 :: Squash, reword, reorder or drop the last 5 commits
-git rebase --onto main feature~3 feature :: Move a range of commits onto another base
-git rebase --continue :: Resume after fixing a conflict
-git rebase --abort :: Cancel and return to the pre-rebase state
-git rebase -i --autosquash main :: Auto-order fixup! and squash! commits
-git rebase --exec 'npm test' main :: Run tests after every replayed commit
-git rebase --rebase-merges main :: Keep merge commits while rebasing`],
-["🪝","Hooks","Git Hooks (Automation & Quality Gates)",0,String.raw`.git/hooks/pre-commit :: Lint, format, scan secrets; non-zero exit aborts
-.git/hooks/commit-msg :: Validate message format (Conventional Commits, Jira ID)
-.git/hooks/pre-push :: Run tests before push
-.git/hooks/pre-receive (server-side) :: Enforce branch policy, block force-push on main
-git config --global core.hooksPath ~/.git-hooks :: Share hooks across repos; version-control them
-git hooks --list (Git 2.36+) :: List available hooks in this Git version`],
-["💾","LFS","Git LFS (Large File Storage for ML, Games, Assets)",0,String.raw`git lfs track "*.psd" --lockable :: Track PSDs with locking; prevents concurrent edits
-git lfs migrate import --include="*.zip" --everything :: Move ALL branches and tags to LFS; rewrites history
-git lfs ls-files --all --long :: All LFS files with sizes
-git lfs prune --verify-remote :: Delete old LFS files after checking the remote
-git lfs fetch --all --recent :: Download all LFS files, not just current checkout
-git lfs status :: LFS files modified locally`],
-["📜","Reflog","Reflog – Ultimate Recovery Tool",0,String.raw`git reflog --date=local :: Reflog with local timestamps
-git reset --hard HEAD@{2.minutes.ago} :: Restore state from 2 minutes ago
-git reflog expire --expire=30.days --all :: Keep reflog 30 days; reduces .git size
-git show HEAD@{2025-12-01 09:00:00} :: View commit at a specific time; good for audits
-git reflog show --all :: Reflog for all refs (branches, stash, etc.)`],
-["⚡","Advanced","Advanced Power Tools (History Rewriting, Bisect, Grep)",0,String.raw`git cherry-pick A..B --no-commit :: Pick a range without auto-commit; review first
-git filter-repo --path secrets.txt --invert-paths :: Remove a sensitive file; faster, safer than filter-branch
-git bisect start --term-old=v1.0 --term-new=v2.0 :: Custom bisect terms between two versions
-git grep -n "TODO" $(git rev-list --all) -- '*.js' :: Search every commit for a pattern in JS files
-git shortlog -sn --no-merges --all :: Contributor stats across ALL branches
-git archive --format=zip --output=deploy.zip main -- . ':!.github' :: Snapshot excluding CI folders, for deployment
-git rev-list --count main..feature :: Commits in feature not yet in main
-git fsck --lost-found :: Recover dangling commits after a force push`],
-["🚀","DevOps","DevOps Patterns & Production CI/CD Integration",0,String.raw`git push --follow-tags :: Push commits and annotated tags; CI triggers on tags
-git describe --tags --abbrev=0 :: Latest tag; Makefile: VERSION=$(git describe --tags)
-git rev-parse --short HEAD :: Short hash; docker tag app:$(git rev-parse --short HEAD)
-git clean -xfd :: Remove ignored and untracked files before CI build
-git diff --name-only origin/main...HEAD :: Files changed in a PR; run relevant tests only
-git log -1 --pretty=%B :: Last commit message; extract release notes
-git fetch --depth=1 origin pull/$PR_ID/head:pr-$PR_ID :: Fetch a PR for testing before merge
-git ls-tree -r main --name-only | xargs wc -l :: Count lines of code; DevOps metrics`],
-["🩺","Troubleshoot","Troubleshooting & Repository Maintenance",0,String.raw`git fsck --full --strict :: Full repo verification; find corruption early
-git gc --aggressive --prune=now :: Shrink repo after history rewrite
-git maintenance start :: Background maintenance (Git 2.31+)
-git repack -ad --depth=250 --window=250 :: Optimize packs; faster fetch/clone
-git verify-commit HEAD :: Check GPG signature
-git bugreport --format=zip :: Collect system info for a bug report (Git 2.31+)
-GIT_TRACE=1 git pull :: Trace what Git does internally`],
-["⚙️","Global Config","Global Config & Time-Saving Aliases",0,String.raw`git config --global alias.lg "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit" :: Pretty log alias: git lg
-git config --global alias.unstage 'reset HEAD --' :: git unstage file.txt
-git config --global alias.last 'log -1 HEAD' :: git last shows latest commit
-git config --global alias.tree 'log --graph --pretty=oneline --abbrev-commit --all' :: Tree view of all branches
-git config --global alias.undo 'reset --soft HEAD^' :: Undo last commit, keep changes
-git config --global core.excludesfile ~/.gitignore_global :: Global ignore (.DS_Store, Thumbs.db)
-git config --global init.defaultBranch main :: Default branch name for new repos`],
-["🔐","Security","Security & Commit Signing",0,String.raw`git commit -S -m "signed commit" :: GPG-sign; verify with git log --show-signature
-git config --global user.signingkey <KEY_ID> :: Default signing key; pair with commit.gpgSign true
-git tag -s v1.0 -m "signed tag" :: Signed tag for supply-chain security
-git verify-commit <commit> :: Verify signature; CI check
-git config --global gpg.format ssh :: Sign with SSH keys instead of GPG (Git 2.34+)`],
-["🤝","Collaboration","Collaboration & Pull Requests (added)",1,String.raw`git remote add upstream <fork-source-url> :: Track the original repo from your fork
-git fetch upstream && git merge upstream/main :: Sync your fork with the original
-gh repo fork --clone :: Fork and clone in one step
-gh pr create --fill --draft :: Open a draft PR using commit messages
-gh pr checkout 42 :: Check out a teammate's PR locally for review
-gh pr review --approve :: Approve a pull request from the terminal
-gh pr merge --squash --delete-branch :: Squash-merge and clean up the branch
-gh pr checks --watch :: Watch required checks until they finish
-git config --global fetch.prune true :: Always prune stale remote branches on fetch`],
-["📁","Repo setup","Repository Structure & Ignore Rules (added)",1,String.raw`cat .git/HEAD :: See which branch HEAD points to
-git rev-parse --show-toplevel :: Print the repository root path
-git check-ignore -v file :: Which .gitignore rule ignores a file
-git ls-files --others --exclude-standard :: List untracked, non-ignored files
-git ls-files -ci --exclude-standard :: Tracked files that now match .gitignore
-git count-objects -vH :: Repository size and object counts`],
-["⚙️","Actions","GitHub Actions & Pipelines (added)",1,String.raw`gh workflow run ci.yml :: Trigger a workflow_dispatch run
-gh run list --limit 5 :: Recent workflow runs and status
-gh run watch :: Follow a run live
-gh run view --log-failed :: Logs of failed steps only
-gh run rerun --failed :: Re-run only the failed jobs
-gh secret set API_KEY :: Store an encrypted Actions secret
-act -j test :: Run a workflow job locally (nektos/act)`],
-["🚢","CI/CD tools","Jenkins, Docker, Terraform, Ansible & Kubernetes (added)",1,String.raw`git config --global --add safe.directory /workspace :: Fix dubious-ownership errors in CI containers
-git ls-remote origin HEAD :: Check remote head without cloning; polling triggers
-git fetch --tags --force :: Make sure tags exist before versioning builds
-docker push registry/app:$(git rev-parse --short HEAD) :: Push an image tagged with the commit SHA
-terraform fmt -check :: Fail the pipeline on unformatted infrastructure code
-ansible-playbook -i inventory site.yml --check --diff :: Dry-run configuration changes
-kubectl rollout status deploy/app :: Wait for a deployment to finish`]
-];
-(function(){const bb=$("#bbody"),bc=$("#bchips");let cat="";
-B.forEach((s,i)=>{const d=el("div","bs");d.id="b"+i;const h=el("h3",0,s[0]+" "+s[2]);if(s[3])h.append(el("span","tg","+ added"));d.append(h);
- s[4].split("\n").forEach(l=>{const p=l.split(" :: "),r=el("div","br"),b=el("button","bc m",p[0]);b.title="Copy";b.onclick=()=>{try{navigator.clipboard.writeText(p[0])}catch(e){}toast("Copied")};r.append(b,el("span",0,p[1]));r._s=l.toLowerCase();d.append(r)});
- d._c=s[1];bb.append(d);
- const c=el("button","bf",s[0]+" "+s[1]);c.onclick=()=>{cat=cat===s[1]?"":s[1];[...bc.children].forEach(x=>x.classList.toggle("on",x===c&&cat));fb()};bc.append(c)});
-function fb(){const v=$("#q").value.toLowerCase().trim();bb.querySelectorAll(".bs").forEach(d=>{let n=0;d.querySelectorAll(".br").forEach(r=>{const m=!v||r._s.includes(v)||d.firstChild.textContent.toLowerCase().includes(v);r.style.display=m?"":"none";if(m)n++});d.style.display=n&&(!cat||d._c===cat)?"":"none"})}
-const M={0:[17],1:[0,3],2:[20,4],3:[1],4:[2],5:[7],6:[18],7:[5,6,8,9,12,13,14],8:[10],9:[19],10:[21],11:[11],12:[16],13:[15,22]};
-Object.entries(M).forEach(([ti,ids])=>{const c=document.getElementById("t"+(+ti+1)),dn=c.querySelector(".dn");ids.forEach(id=>{const s=bb.querySelector("#b"+id);dn.before(s);c._s+=" "+s.textContent.toLowerCase()})});
-$("#bible").nextElementSibling.remove();$("#bible").remove();bc.remove();bb.remove()})();
-root.firstChild.classList.add("open");
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(!b)return;
+  if(b.dataset.i!==undefined){cur=+b.dataset.i;open=null;$("#q").value="";all();scrollTo({top:0})}
+  else if(b.dataset.k){open=open===b.dataset.k?null:b.dataset.k;view()}
+  else if(b.dataset.mk){
+    done[b.dataset.mk]=!done[b.dataset.mk];
+    if(!done[b.dataset.mk])delete done[b.dataset.mk];
+    save();all();
+  }
+  else if(b.dataset.cp){
+    const[i,...r]=b.dataset.cp.split(":");
+    const it=items(+i).find(x=>x.t===r.join(":"));
+    if(!it)return;
+    const t=info(it,+i)[1]||it.t;
+    try{navigator.clipboard.writeText(t);b.textContent="Copied";setTimeout(()=>{b.textContent=typeOf(+i)==="bible"?"Copy command":"Copy example"},1200)}catch(x){b.textContent="Select and copy"}
+  }
+  else if(b.id==="th"){
+    const r=document.documentElement;
+    const d=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark";
+    r.dataset.theme=d?"light":"dark";
+  }
+});
+$("#q").addEventListener("input",()=>{open=null;view()});
+all();
 </script>
 </body>
 </html>
