@@ -1,398 +1,483 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Docker Complete Notes – Beginner to Advanced</title>
+<title>Docker Beginner to DevOps</title>
+<meta name="claude:search" content="Interactive Docker course syllabus for Linux, DevOps and cloud engineers. Browse 12 parts and 20 chapters, search topics, tick off progress, copy example commands, Dockerfiles and Compose files. Similar to a learning roadmap or study checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef3f7;--panel:#fff;--ink:#12263a;--mute:#5b6f84;--line:#d3dde7;--blue:#1d63ed;--new:#e8590c;--code:#0e2238;--codeink:#d9ecff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a29;--panel:#15283c;--ink:#e6f0fa;--mute:#93a9bf;--line:#26405a;--blue:#5c9bff;--new:#ff9a52;--code:#081523;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a29;--panel:#15283c;--ink:#e6f0fa;--mute:#93a9bf;--line:#26405a;--blue:#5c9bff;--new:#ff9a52;--code:#081523;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{padding:48px 5vw 28px;display:grid;gap:28px;grid-template-columns:1.4fr 1fr;align-items:end;max-width:1200px;margin:auto}
+.hero h1{font-size:clamp(2.2rem,6vw,4.4rem);line-height:1;margin:0 0 14px;font-weight:800;letter-spacing:-.03em}
+.hero p{color:var(--mute);max-width:56ch;margin:0}
+.stack{display:grid;gap:6px;justify-items:end}
+.stack i{display:block;height:34px;border-radius:4px;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.14) 9px 11px),hsl(var(--h) 60% 48%);animation:drop .6s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--i)*.12s)}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}}
+.bar{max-width:1200px;margin:0 auto;padding:0 5vw 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.bar input{flex:1 1 260px;padding:12px 16px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}
+.bar button{padding:11px 16px;border:2px solid var(--line);border-radius:10px;background:var(--panel);cursor:pointer;font-weight:700}
+.prog{flex:1 1 100%;display:flex;gap:12px;align-items:center;color:var(--mute);font-size:.9rem}
+.prog div{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog b{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.wrap{max-width:1200px;margin:auto;padding:0 5vw 80px;display:grid;grid-template-columns:230px 1fr;gap:32px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:8px 0}
+nav a{display:flex;gap:10px;align-items:center;padding:7px 10px;color:var(--ink);text-decoration:none;font-size:.92rem;border-radius:8px}
+nav a:hover{background:var(--panel)}
+nav a::before{content:"";width:12px;height:12px;border-radius:3px;background:hsl(var(--h) 60% 48%);flex:none}
+.part{margin-bottom:38px}
+.part>h2{margin:0 0 12px;padding:16px 18px;border-radius:10px;color:#fff;font-size:1.35rem;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(0,0,0,.13) 14px 16px),hsl(var(--h) 58% 38%)}
+.part>h2 small{display:block;font-weight:500;opacity:.85;font-size:.8rem}
+details{background:var(--panel);border:1px solid var(--line);border-left:6px solid hsl(var(--h) 60% 48%);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{color:var(--mute);font-weight:500;font-size:.85rem;white-space:nowrap}
+.body{padding:2px 16px 16px}
+.body h4{margin:16px 0 8px;font-size:.95rem}
+ul.t{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+ul.t li{display:flex;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:.92rem;align-items:flex-start;user-select:none}
+ul.t li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border:2px solid var(--mute);border-radius:4px}
+ul.t li.on{color:var(--mute);text-decoration:line-through}
+ul.t li.on::before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--panel)}
+ul.t li.n{border-style:dashed;border-color:var(--new)}
+ul.t li.n::after{content:"added";margin-left:auto;font-size:.7rem;color:var(--new);font-weight:700}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.82rem;white-space:nowrap}
+tr.n td:last-child::after,tr.n td:first-child::after{content:none}
+tr.n td:first-child{color:var(--new)}
+.x{position:relative}
+pre{margin:0;padding:14px 16px;background:var(--code);color:var(--codeink);border-radius:10px;overflow-x:auto;font:400 .82rem/1.6 "JetBrains Mono",ui-monospace,monospace}
+.x button{position:absolute;top:8px;right:8px;padding:3px 10px;border-radius:6px;border:1px solid #3b5f86;background:#15324f;color:#cfe5ff;cursor:pointer;font-size:.75rem}
+.none{display:none}
+.learn{max-width:1200px;margin:0 auto 34px;padding:0 5vw;--h:215}
+.learn h2{font-size:1.6rem;margin:0 0 6px}
+ul.t li.ans{grid-column:1/-1;display:block;cursor:default;background:var(--bg);border:2px solid hsl(var(--h) 60% 48%);color:var(--ink);padding:12px 14px}
+ul.t li.ans::before{content:none}
+ul.t li.ans pre{margin-top:8px}
+ul.t li:not(.ans):hover{border-color:var(--blue)}
+.learn>p{margin:0 0 14px;color:var(--mute)}
+.learn .body p{margin:0}
+.sum{margin:4px 0 0;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px dashed var(--line)}
+@media (max-width:860px){.hero,.wrap{grid-template-columns:1fr}.stack{justify-items:start}nav{position:static;display:flex;overflow-x:auto;max-height:none}nav a{white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.stack i{animation:none}html{scroll-behavior:auto}}
+</style>
 </head>
-<link rel="stylesheet" href="style.css">
 <body>
-<header><h1>🐳 Docker Complete Notes</h1><input id="q" placeholder="Search topic…"><button class="b" id="th">🌓</button></header>
-<div class="wrap"><nav id="nav"></nav><main id="main">
+<header class="hero">
+  <div>
+    <h1>Docker, from first container to CI/CD</h1>
+    <p>The complete syllabus for Linux admins, DevOps and cloud engineers. Every original topic is here. Topics marked <b style="color:var(--new)">added</b> are new, and each chapter has a copyable example.</p>
+  </div>
+  <div class="stack" aria-hidden="true"><i style="--h:215;--i:0;width:90%"></i><i style="--h:160;--i:1;width:70%"></i><i style="--h:28;--i:2;width:100%"></i><i style="--h:280;--i:3;width:55%"></i></div>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="Search topics, commands, examples" aria-label="Search">
+  <button id="all">Expand all</button><button id="th">Theme</button>
+  <div class="prog"><span id="pt">0 of 0 topics done</span><div><b id="pb"></b></div></div>
+</div>
 
-<section id="m1"><h2>1. Docker Fundamentals</h2>
-<h3>What is Docker and containerization?</h3>
-<p>Docker packages an application with its libraries, runtime and config into a <b>container</b> that runs the same everywhere (laptop, server, cloud). Containers share the host Linux kernel and use <b>namespaces</b> (isolation) and <b>cgroups</b> (resource limits).</p>
-<h3>Virtual Machine vs Container</h3>
-<div class="tw"><table><tr><th>Point</th><th>Virtual Machine</th><th>Container</th></tr>
-<tr><td>OS</td><td>Full guest OS each</td><td>Shares host kernel</td></tr>
-<tr><td>Size</td><td>GBs</td><td>MBs</td></tr>
-<tr><td>Startup</td><td>Minutes</td><td>Seconds</td></tr>
-<tr><td>Isolation</td><td>Strong (hypervisor)</td><td>Process-level</td></tr></table></div>
-<h3>Architecture: Client, Daemon, Engine</h3>
-<ul><li><b>Docker Client</b> (<code>docker</code> CLI) sends commands via REST API.</li><li><b>Docker Daemon</b> (<code>dockerd</code>) builds, runs and manages objects.</li><li><b>Docker Engine</b> = daemon + API + CLI (uses containerd and runc underneath).</li></ul>
-<h3>Images, Containers, Registries</h3>
-<ul><li><b>Image</b>: read-only template (like a class).</li><li><b>Container</b>: running instance of an image (like an object).</li><li><b>Registry</b>: image storage, e.g. Docker Hub, GHCR, AWS ECR.</li></ul>
-<h3>Install on Ubuntu</h3>
-<pre><code>sudo apt update && sudo apt install -y ca-certificates curl
-curl -fsSL https://get.docker.com | sudo sh      # quick install
-sudo usermod -aG docker $USER && newgrp docker   # run without sudo
-sudo systemctl enable --now docker
-docker run hello-world                           # test</code></pre>
-<div class="tip">Docker Hub = default public registry at hub.docker.com. Official images (nginx, mysql, ubuntu) are trusted and maintained.</div></section>
+<div class="wrap"><nav id="nav" aria-label="Parts"></nav><main id="main"></main></div>
 
-<section id="m2"><h2>2. Docker Basic Commands</h2>
-<pre><code>docker --version            # client version
-docker info                 # system-wide info (storage driver, containers, cgroup)
-docker pull nginx:latest    # download image
-docker images               # list images
-docker run -d --name web -p 8080:80 nginx   # create + start
-docker ps                   # running containers
-docker ps -a                # all containers (incl. stopped)
-docker stop web / start web / restart web
-docker exec -it web bash    # shell inside container
-docker logs -f web          # follow logs
-docker stats                # live CPU/RAM/network
-docker inspect web          # full JSON details
-docker rm -f web            # remove container (-f forces)
-docker rmi nginx            # remove image</code></pre>
-<div class="tip">Use <code>docker inspect -f '{{.NetworkSettings.IPAddress}}' web</code> to extract one field.</div></section>
-
-<section id="m3"><h2>3. Docker Images</h2>
-<h3>Layers and architecture</h3>
-<p>An image is a stack of read-only layers; each Dockerfile instruction creates one. Layers are shared between images and cached, saving disk and time. A container adds one thin writable layer on top (copy-on-write).</p>
-<h3>Naming, tagging, versioning</h3>
-<pre><code>registry/namespace/repo:tag
-docker.io/myuser/myapp:1.2.0
-docker tag myapp:latest myuser/myapp:1.2.0   # add a tag
-# avoid relying on :latest in production, pin versions (nginx:1.27-alpine)</code></pre>
-<h3>Build, pull, push</h3>
-<pre><code>docker build -t myapp:1.0 .
-docker pull ubuntu:24.04
-docker login && docker push myuser/myapp:1.0</code></pre>
-<h3>History and inspect</h3>
-<pre><code>docker history myapp:1.0       # layers and sizes
-docker image inspect myapp:1.0 # metadata, env, cmd, layers</code></pre>
-<h3>Build cache, optimization, cleanup</h3>
-<ul><li>Put rarely-changing steps (install deps) before frequently-changing ones (copy source).</li><li>Use small bases (alpine, slim), multi-stage builds, combine RUN commands.</li></ul>
-<pre><code>docker image prune -a      # remove unused images
-docker builder prune       # clear build cache
-docker system prune -a --volumes   # clean everything unused (careful!)
-docker system df           # disk usage</code></pre></section>
-
-<section id="m4"><h2>4. Dockerfile</h2>
-<h3>Structure and instructions</h3>
-<pre><code># Dockerfile for a Node.js app
-FROM node:20-alpine            # base image
-ARG APP_VER=1.0                # build-time variable
-ENV NODE_ENV=production        # runtime variable
-WORKDIR /app                   # working dir (created if missing)
-COPY package*.json ./          # copy deps first (cache friendly)
-RUN npm ci --omit=dev          # run at build time
-COPY . .                       # copy source (ADD also extracts tar/URLs)
-EXPOSE 3000                    # documents the port
-VOLUME /app/data               # mount point for data
-USER node                      # run as non-root
-HEALTHCHECK --interval=30s CMD wget -qO- http://localhost:3000/health || exit 1
-ENTRYPOINT ["node"]
-CMD ["server.js"]</code></pre>
-<h3>.dockerignore</h3>
-<pre><code>node_modules
-.git
-*.log
-.env</code></pre>
-<h3>CMD vs ENTRYPOINT</h3>
-<ul><li><b>ENTRYPOINT</b>: fixed executable, hard to override (needs <code>--entrypoint</code>).</li><li><b>CMD</b>: default arguments, easily replaced by <code>docker run image args</code>.</li><li>Together: <code>docker run myapp other.js</code> runs <code>node other.js</code>.</li></ul>
-<h3>ARG vs ENV</h3>
-<ul><li><b>ARG</b>: only during build (<code>--build-arg APP_VER=2.0</code>), gone at runtime.</li><li><b>ENV</b>: persists in image and running container (<code>-e</code> overrides).</li></ul>
-<h3>Multi-stage builds</h3>
-<pre><code>FROM golang:1.22 AS build
-WORKDIR /src
-COPY . .
-RUN CGO_ENABLED=0 go build -o app
-
-FROM alpine:3.20
-COPY --from=build /src/app /usr/local/bin/app
-USER 1000
-CMD ["app"]          # final image ~10 MB, no compiler</code></pre>
-<div class="tip">Best practices: one process per container, pin versions, non-root user, minimal base, no secrets in layers, order instructions by change frequency.</div></section>
-
-<section id="m5"><h2>5. Container Management</h2>
-<h3>Lifecycle</h3>
-<p><code>created → running → paused → stopped (exited) → removed</code>. Commands: create, start, pause, unpause, stop, kill, rm.</p>
-<h3>Foreground, detached, interactive, ports, env, names</h3>
-<pre><code>docker run nginx                         # foreground, attached to terminal
-docker run -d --name web nginx           # detached (background)
-docker run -it ubuntu bash               # interactive TTY
-docker run -d -p 8080:80 nginx           # host 8080 -> container 80
-docker run -d -P nginx                   # publish all EXPOSEd to random ports
-docker run -e MYSQL_ROOT_PASSWORD=pass --name db -d mysql:8</code></pre>
-<h3>Resource limits and restart policies</h3>
-<pre><code>docker run -d --memory=512m --cpus=1.5 --name app myapp
-docker update --memory=1g app
-docker run -d --restart=unless-stopped nginx
-# policies: no | on-failure[:N] | always | unless-stopped</code></pre>
-<h3>Logs and troubleshooting</h3>
-<pre><code>docker logs --tail 50 -f -t web
-docker inspect web | grep -i -A3 State
-docker exec -it web sh
-docker cp web:/etc/nginx/nginx.conf .
-docker top web ; docker diff web</code></pre>
-<div class="tip">Container exits immediately? Check <code>docker logs</code> and exit code (<code>docker inspect -f '{{.State.ExitCode}}'</code>). 137 = killed/OOM, 1 = app error.</div></section>
-
-<section id="m6"><h2>6. Storage and Volumes</h2>
-<h3>Container filesystem and writable layer</h3>
-<p>Data written inside a container lives in its writable layer and is <b>lost when the container is removed</b>. Use volumes or bind mounts for persistent data.</p>
-<h3>Named, anonymous, bind, tmpfs</h3>
-<pre><code>docker volume create dbdata
-docker run -d -v dbdata:/var/lib/mysql mysql:8          # named volume
-docker run -d -v /var/lib/mysql mysql:8                 # anonymous volume
-docker run -d -v $(pwd)/site:/usr/share/nginx/html:ro -p 80:80 nginx   # bind mount
-docker run -d --tmpfs /tmp:rw,size=64m myapp            # RAM-only, not persisted
-docker run --mount type=volume,src=dbdata,dst=/data alpine   # modern syntax</code></pre>
-<div class="tp"></div>
-<table><tr><th>Type</th><th>Managed by</th><th>Use case</th></tr>
-<tr><td>Named volume</td><td>Docker</td><td>Databases, production data</td></tr>
-<tr><td>Bind mount</td><td>Host path</td><td>Dev, config files</td></tr>
-<tr><td>tmpfs</td><td>RAM</td><td>Temp or sensitive data</td></tr></table>
-<h3>Inspection and management</h3>
-<pre><code>docker volume ls ; docker volume inspect dbdata
-docker volume rm dbdata ; docker volume prune</code></pre>
-<h3>Backup and restore</h3>
-<pre><code># backup
-docker run --rm -v dbdata:/data -v $(pwd):/backup alpine tar czf /backup/dbdata.tgz -C /data .
-# restore into a new volume
-docker volume create dbdata2
-docker run --rm -v dbdata2:/data -v $(pwd):/backup alpine tar xzf /backup/dbdata.tgz -C /data</code></pre></section>
-
-<section id="m7"><h2>7. Docker Networking</h2>
-<h3>Fundamentals and network drivers</h3>
-<ul><li><b>bridge</b> (default): private network on the host, NAT to outside; containers reach each other by IP.</li><li><b>host</b>: shares host network stack, no isolation, no port mapping needed.</li><li><b>none</b>: no networking (loopback only).</li><li><b>overlay</b>: multi-host networking for Swarm.</li><li><b>macvlan</b>: gives the container its own MAC/IP on the physical LAN.</li></ul>
-<pre><code>docker network ls
-docker run -d --network host nginx
-docker run --network none alpine ip a
-docker network create -d macvlan --subnet=192.168.1.0/24 --gateway=192.168.1.1 -o parent=eth0 lan
-docker network create -d overlay --attachable ovnet   # needs Swarm</code></pre>
-<h3>Custom bridge, DNS, container-to-container</h3>
-<p>On a <b>user-defined bridge</b>, containers resolve each other by <b>name</b> (built-in DNS). The default bridge does not.</p>
-<pre><code>docker network create appnet
-docker run -d --name db --network appnet -e MYSQL_ROOT_PASSWORD=pw mysql:8
-docker run -it --rm --network appnet alpine ping db     # works by name
-docker network connect appnet web ; docker network disconnect appnet web
-docker network inspect appnet</code></pre>
-<h3>Port publishing and troubleshooting</h3>
-<pre><code>docker run -p 127.0.0.1:8080:80 nginx   # bind to localhost only
-docker port web
-ss -tulpn | grep 8080                   # is the port in use?
-docker exec web curl -s db:3306         # test connectivity
-sudo iptables -t nat -L -n              # inspect NAT rules</code></pre>
-<div class="tip">Cannot reach container? Check: right port mapping, app listening on 0.0.0.0 (not 127.0.0.1), same network, firewall (ufw) rules.</div></section>
-
-<section id="m8"><h2>8. Docker Compose</h2>
-<p>Compose defines and runs multi-container apps from one YAML file (<code>compose.yaml</code>). It is built into Docker as <code>docker compose</code> (plugin; install with <code>sudo apt install docker-compose-plugin</code>). YAML basics: indentation with spaces (no tabs), <code>key: value</code>, lists with <code>-</code>.</p>
-<pre><code>services:
-  db:
-    image: mysql:8
-    environment:
-      MYSQL_ROOT_PASSWORD: rootpw
-      MYSQL_DATABASE: wp
-    volumes: [dbdata:/var/lib/mysql]
-    networks: [back]
-    restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      interval: 10s
-      retries: 5
-  wordpress:
-    image: wordpress:latest
-    ports: ["8080:80"]
-    environment:
-      WORDPRESS_DB_HOST: db
-      WORDPRESS_DB_USER: root
-      WORDPRESS_DB_PASSWORD: rootpw
-      WORDPRESS_DB_NAME: wp
-    depends_on:
-      db: {condition: service_healthy}   # waits until db is healthy
-    networks: [back]
-volumes:
-  dbdata:
-networks:
-  back:</code></pre>
-<h3>Commands</h3>
-<pre><code>docker compose up -d          # create and start
-docker compose ps ; docker compose logs -f wordpress
-docker compose exec db bash
-docker compose build ; docker compose pull
-docker compose config         # validate and view merged file
-docker compose down -v        # stop, remove (and volumes with -v)</code></pre>
-<div class="tip">Troubleshooting: run <code>docker compose config</code> for YAML errors, <code>logs</code> for crashes, check service names used as hostnames, use <code>.env</code> file for variables (<code>${DB_PASS}</code>). Note: <code>depends_on</code> alone only controls start order, not readiness, so pair it with a health check.</div></section>
-
-<section id="m9"><h2>9. Docker Hub and Registries</h2>
-<pre><code>docker login                         # account login (use access tokens)
-docker logout
-docker tag myapp:1.0 myuser/myapp:1.0
-docker push myuser/myapp:1.0
-docker pull myuser/myapp:1.0
-# Private registry (self-hosted)
-docker run -d -p 5000:5000 --name registry registry:2
-docker tag myapp localhost:5000/myapp:1.0
-docker push localhost:5000/myapp:1.0</code></pre>
-<ul><li><b>Repositories</b>: public (free, anyone can pull) or private (login required).</li><li><b>Version management</b>: use semantic tags (1.0.0, 1.0, latest) and immutable tags like git SHA (<code>myapp:a1b2c3d</code>).</li><li>Other registries: GitHub Container Registry, AWS ECR, Harbor, GitLab Registry. Non-HTTPS registries need <code>insecure-registries</code> in <code>/etc/docker/daemon.json</code>.</li></ul></section>
-
-<section id="m10"><h2>10. Docker Security</h2>
-<h3>Root vs non-root</h3>
-<pre><code>RUN adduser -D appuser
-USER appuser
-docker run --user 1000:1000 myapp</code></pre>
-<h3>Capabilities, privileged, read-only, secrets</h3>
-<pre><code>docker run --cap-drop ALL --cap-add NET_BIND_SERVICE nginx
-docker run --privileged ...             # AVOID: nearly full host access
-docker run --read-only --tmpfs /tmp myapp
-docker run --security-opt no-new-privileges myapp
-# Secrets (Swarm / Compose): file mounted at /run/secrets/db_pass
-printf 'S3cret' | docker secret create db_pass -</code></pre>
-<h3>Docker socket security</h3>
-<p>Mounting <code>/var/run/docker.sock</code> into a container gives it root-equivalent control of the host. Avoid it, or use a socket proxy; never expose the TCP daemon port 2375 without TLS.</p>
-<h3>Vulnerability scanning</h3>
-<pre><code>docker scout cves myapp:1.0      # Docker Scout
-trivy image myapp:1.0            # Trivy (open source)</code></pre>
-<h3>Resource restrictions, Seccomp, AppArmor</h3>
-<pre><code>docker run --memory=256m --cpus=0.5 --pids-limit=100 myapp
-docker run --security-opt seccomp=profile.json myapp   # restrict syscalls
-docker run --security-opt apparmor=docker-default myapp</code></pre>
-<div class="tip">Best practices: trusted minimal images, pin versions, scan in CI, non-root, read-only FS, drop capabilities, no secrets in ENV or image layers, keep Docker and host patched.</div></section>
-
-<section id="m11"><h2>11. Advanced Docker</h2>
-<h3>BuildKit, buildx, cache</h3>
-<pre><code>DOCKER_BUILDKIT=1 docker build -t app .
-docker buildx create --use
-docker buildx build --platform linux/amd64,linux/arm64 -t myuser/app:1 --push .
-# cache mount speeds up package installs
-RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt</code></pre>
-<h3>Health checks and resource management</h3>
-<pre><code>docker run -d --health-cmd="curl -f http://localhost || exit 1" --health-interval=30s nginx
-docker ps      # shows (healthy) / (unhealthy)</code></pre>
-<h3>Docker Swarm: services, replicas, cluster</h3>
-<pre><code>docker swarm init --advertise-addr 192.168.1.10
-docker swarm join --token SWMTKN-xxx 192.168.1.10:2377   # on workers
-docker node ls
-docker service create --name web --replicas 3 -p 80:80 nginx:1.26
-docker service ls ; docker service ps web
-docker service scale web=5</code></pre>
-<h3>Rolling updates and rollback</h3>
-<pre><code>docker service update --image nginx:1.27 --update-parallelism 1 --update-delay 10s web
-docker service rollback web</code></pre>
-<h3>Events, plugins, advanced troubleshooting</h3>
-<pre><code>docker events --filter type=container
-docker plugin ls ; docker plugin install grafana/loki-docker-driver
-journalctl -u docker -e              # daemon logs
-docker system df ; docker stats --no-stream
-sudo dockerd --debug                 # debug mode</code></pre></section>
-
-<section id="m12"><h2>12. Monitoring and Logging</h2>
-<h3>Built-in tools</h3>
-<pre><code>docker logs -f --since 10m web
-docker stats ; docker events</code></pre>
-<h3>Logging drivers</h3>
-<pre><code># /etc/docker/daemon.json  (restart docker after)
-{ "log-driver": "json-file", "log-opts": {"max-size": "10m", "max-file": "3"} }
-docker run --log-driver syslog --log-opt syslog-address=udp://10.0.0.5:514 nginx</code></pre>
-<h3>cAdvisor + Prometheus + Grafana</h3>
-<pre><code>services:
-  cadvisor:
-    image: gcr.io/cadvisor/cadvisor
-    volumes: ["/:/rootfs:ro","/var/run:/var/run:ro","/sys:/sys:ro","/var/lib/docker/:/var/lib/docker:ro"]
-    ports: ["8081:8080"]
-  prometheus:
-    image: prom/prometheus
-    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml"]
-    ports: ["9090:9090"]
-  grafana:
-    image: grafana/grafana
-    ports: ["3000:3000"]
-
-# prometheus.yml
-scrape_configs:
-  - job_name: cadvisor
-    static_configs: [{targets: ["cadvisor:8080"]}]</code></pre>
-<p>In Grafana add Prometheus (<code>http://prometheus:9090</code>) as data source, import dashboard ID <b>193</b> or <b>14282</b> for container metrics, and set alert rules (e.g. CPU above 80% for 5 minutes).</p></section>
-
-<section id="m13"><h2>13. Docker with DevOps Tools</h2>
-<h3>Git and GitHub</h3>
-<pre><code>git clone https://github.com/user/app.git && cd app
-docker build -t app . ; git push   # GitHub Actions can build and push images</code></pre>
-<h3>Jenkins and CI/CD</h3>
-<pre><code>pipeline {
-  agent any
-  stages {
-    stage('Checkout'){ steps { git 'https://github.com/user/app.git' } }
-    stage('Build'){ steps { sh 'docker build -t myuser/app:${BUILD_NUMBER} .' } }
-    stage('Push'){ steps { withCredentials([usernamePassword(credentialsId:'dh',usernameVariable:'U',passwordVariable:'P')]){
-        sh 'echo $P | docker login -u $U --password-stdin && docker push myuser/app:${BUILD_NUMBER}' } } }
-    stage('Deploy'){ steps { sh 'docker compose up -d' } }
-  }
-}</code></pre>
-<h3>Ansible and Terraform</h3>
-<pre><code># Ansible
-- hosts: web
-  tasks:
-    - community.docker.docker_container:
-        name: web
-        image: nginx
-        ports: ["80:80"]
-# Terraform (kreuzwerker/docker provider)
-resource "docker_image" "nginx" { name = "nginx:latest" }
-resource "docker_container" "web" {
-  name  = "web"
-  image = docker_image.nginx.image_id
-  ports { internal = 80  external = 8080 }
-}</code></pre>
-<h3>Docker on AWS EC2</h3>
-<pre><code>sudo apt update && sudo apt install -y docker.io    # on Ubuntu EC2
-sudo usermod -aG docker ubuntu
-# open port 80/8080 in the Security Group, then
-docker run -d -p 80:80 nginx</code></pre>
-<h3>Kubernetes</h3>
-<p>Docker builds images; Kubernetes orchestrates them at scale (self-healing, autoscaling, rolling updates).</p>
-<pre><code>kubectl create deployment web --image=myuser/app:1.0 --replicas=3
-kubectl expose deployment web --port=80 --type=NodePort</code></pre>
-<h3>Nginx (reverse proxy) and Prometheus/Grafana</h3>
-<pre><code># nginx.conf: proxy to the app container
-server { listen 80; location / { proxy_pass http://app:3000; } }
-docker run -d -p 80:80 -v $(pwd)/nginx.conf:/etc/nginx/conf.d/default.conf:ro --network appnet nginx</code></pre>
-<p>Prometheus and Grafana: see Module 12; apps expose <code>/metrics</code> and Prometheus scrapes them.</p></section>
-
-<section id="projects"><h2>Practical Projects</h2>
-<h3>Project 1: Nginx Web Server (Beginner)</h3>
-<pre><code>mkdir site && echo '&lt;h1&gt;Hello Docker!&lt;/h1&gt;' > site/index.html
-docker run -d --name web -p 8080:80 -v $(pwd)/site:/usr/share/nginx/html:ro nginx
-curl localhost:8080</code></pre>
-<h3>Project 2: WordPress + MySQL (Intermediate)</h3>
-<p>Use the Compose file in Module 8, run <code>docker compose up -d</code>, open <code>localhost:8080</code>, then run <code>docker compose down</code> and up again to prove the volume keeps your data.</p>
-<h3>Project 3: Jenkins + Docker CI/CD (Advanced)</h3>
-<pre><code>docker run -d --name jenkins -p 8080:8080 -v jenkins_home:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock jenkins/jenkins:lts</code></pre>
-<p>Create a pipeline using the Jenkinsfile in Module 13: checkout, build, push to registry, deploy. (Socket mount is for the lab only.)</p>
-<h3>Project 4: Docker Monitoring (Advanced)</h3>
-<p>Run the cAdvisor, Prometheus and Grafana stack from Module 12, generate load with <code>docker run --rm busybox sh -c "while :; do :; done"</code> and watch CPU rise in Grafana.</p></section>
-
-<section id="plan"><h2>Suggested 8-Week Study Plan</h2>
-<ul><li><b>Week 1–2:</b> Modules 1–5 (fundamentals, commands, images, Dockerfile, containers)</li><li><b>Week 3–4:</b> Modules 6–9 (storage, networking, Compose, registries)</li><li><b>Week 5–6:</b> Modules 10–12 (security, advanced Docker, monitoring and logging)</li><li><b>Week 7–8:</b> Module 13 and all four projects</li></ul>
-<div class="tip">Practise daily in a Linux lab. Spend extra time on Dockerfile, networking, volumes, Compose, troubleshooting and CI/CD rather than memorizing commands.</div></section>
-</main></div>
 <script>
-const nav=document.getElementById('nav'),secs=[...document.querySelectorAll('section')];
-let done={};try{done=JSON.parse(localStorage.getItem('dk')||'{}')}catch(e){}
-function save(){try{localStorage.setItem('dk',JSON.stringify(done))}catch(e){}}
-secs.forEach(s=>{
- const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.querySelector('h2').textContent;a.dataset.id=s.id;
- if(done[s.id])a.classList.add('done');nav.appendChild(a);
- const m=document.createElement('div');m.className='mk';
- m.innerHTML='<label><input type="checkbox"> Mark as completed</label>';
- const c=m.querySelector('input');c.checked=!!done[s.id];
- c.onchange=()=>{done[s.id]=c.checked;a.classList.toggle('done',c.checked);save()};
- s.appendChild(m);
-});
-document.querySelectorAll('pre').forEach(p=>{
- const b=document.createElement('button');b.className='cp';b.textContent='Copy';
- b.onclick=()=>{const t=p.querySelector('code').innerText;
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied!'},()=>{b.textContent='Select+copy'});
-  setTimeout(()=>b.textContent='Copy',1500)};
- p.appendChild(b)});
-document.getElementById('q').oninput=e=>{
- const v=e.target.value.toLowerCase();
- secs.forEach(s=>{const h=!v||s.innerText.toLowerCase().includes(v);s.classList.toggle('hide',!h);
-  nav.querySelector('[data-id="'+s.id+'"]').classList.toggle('hide',!h)})};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id===e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
-secs.forEach(s=>io.observe(s));
-document.getElementById('th').onclick=()=>{const r=document.documentElement;
- const dark=getComputedStyle(r).getPropertyValue('--bg').trim()==='#0d1220';
- r.setAttribute('data-theme',dark?'light':'dark')};
-</script></body></html>
+const P=[
+{t:"Part 1: Docker Fundamentals",c:[
+{t:"Chapter 1: Introduction to Docker",a:"What is Docker?|Why do we use Docker?|What is Containerization?|What is Virtualization?|Difference between Virtual Machine and Container|Docker Architecture|Docker Engine|Docker Desktop|Docker Hub|Real-world use cases of Docker|Docker advantages and disadvantages|Docker vs Kubernetes",n:"OCI standard, containerd and runc|Client, daemon and REST API flow|Your first container: hello-world",x:"docker --version\ndocker run hello-world\n# Same app, two ways: a VM boots a full OS (GBs, minutes).\n# A container shares the host kernel (MBs, seconds).\ndocker run -d -p 8080:80 --name web nginx\ncurl http://localhost:8080"},
+{t:"Chapter 2: Docker Installation and Setup",a:"System requirements|Install Docker on Ubuntu|Install Docker on RHEL/Rocky Linux|Install Docker on Debian|Install Docker Engine|Install Docker Compose|Docker post-installation configuration|Docker service management|Verify Docker installation|Configure Docker to start automatically|Run Docker without sudo|Troubleshoot Docker installation",n:"Rootless Docker|daemon.json settings (data-root, log limits)|docker context for remote hosts",x:"# Ubuntu (official convenience script)\ncurl -fsSL https://get.docker.com | sudo sh\nsudo systemctl enable --now docker\nsudo usermod -aG docker $USER && newgrp docker\ndocker run hello-world\n# /etc/docker/daemon.json\n# {\"log-driver\":\"json-file\",\"log-opts\":{\"max-size\":\"10m\",\"max-file\":\"3\"}}"}]},
+{t:"Part 2: Docker Commands",c:[
+{t:"Chapter 3: Basic Docker Commands",h:["Command","Purpose"],c:[["docker --version","Check Docker version"],["docker info","Show Docker information"],["docker images","List images"],["docker ps","Running containers"],["docker ps -a","All containers"],["docker pull nginx","Download image"],["docker run nginx","Create and run container"],["docker start","Start container"],["docker stop","Stop container"],["docker restart","Restart container"],["docker rm","Remove container"],["docker rmi","Remove image"],["docker logs","View container logs"],["docker inspect","Inspect container"],["docker exec","Execute command inside container"],["docker stats","Monitor resource usage"],["docker build -t app .","Build image from Dockerfile",1],["docker push / tag","Publish and rename images",1],["docker cp","Copy files host and container",1],["docker top","Processes in a container",1],["docker diff","Filesystem changes",1],["docker commit","Image from container",1],["docker save / load","Export or import image tar",1],["docker rename","Rename container",1],["docker events","Live daemon events",1],["docker system df","Disk usage",1],["docker system prune -a","Clean unused data",1],["docker login / logout","Registry auth",1],["docker network ls / volume ls","List networks and volumes",1]],x:"docker run -d --name web -p 8080:80 nginx\ndocker ps\ndocker logs -f web\ndocker exec -it web bash\ndocker stop web && docker rm web"},
+{t:"Chapter 4: Container Management",a:"What is a Docker container?|Container lifecycle|Create a container|Run a container in detached mode|Interactive containers|Container naming|Container port mapping|Container restart policies|Container logs|Container inspection|Execute commands inside containers|Copy files between host and container|Pause and unpause containers|Container resource limits|Container troubleshooting",n:"Lifecycle states: created, running, paused, exited, dead|Exit codes (0, 1, 137, 143)|Auto-clean with --rm|Environment variables with -e and --env-file",x:"docker create --name c1 nginx   # created\ndocker start c1                 # running\ndocker pause c1 && docker unpause c1\ndocker run -it --rm ubuntu bash\ndocker run -d --restart unless-stopped -m 256m --cpus 0.5 nginx\ndocker cp ./index.html c1:/usr/share/nginx/html/\ndocker inspect -f '{{.State.Status}}' c1\ndocker inspect -f '{{.State.ExitCode}}' c1"}]},
+{t:"Part 3: Docker Images",c:[
+{t:"Chapter 5: Docker Image Management",a:"What is a Docker image?|Docker image architecture|Image layers|Image pull and push|Image tagging|Image naming conventions|Image history|Image inspection|Image removal|Image optimization|Image caching|Docker image lifecycle|Official vs custom images|Docker Hub repositories|Private image repositories",n:"Digests (@sha256) for immutable pulls|save, load, export, import|Alpine, slim and distroless bases",x:"docker pull nginx:1.27-alpine\ndocker history nginx:1.27-alpine\ndocker image inspect nginx:1.27-alpine\ndocker tag app:latest myuser/app:v1.0\ndocker push myuser/app:v1.0\ndocker save -o app.tar myuser/app:v1.0\ndocker image prune -a"},
+{t:"Chapter 6: Dockerfile: Complete Guide",a:"What is Dockerfile?|Dockerfile syntax|FROM instruction|WORKDIR instruction|COPY instruction|ADD instruction|RUN instruction|CMD instruction|ENTRYPOINT instruction|EXPOSE instruction|ENV instruction|ARG instruction|USER instruction|VOLUME instruction|LABEL instruction|HEALTHCHECK instruction|SHELL instruction|STOPSIGNAL instruction|ONBUILD instruction|Dockerfile best practices",n:"Exec form vs shell form|CMD vs ENTRYPOINT together|COPY --chown and --from|Layer order for cache hits",p:"Create Ubuntu image|Create Nginx image|Create Python image|Create Node.js image|Create Flask application image|Create custom Apache web server image",x:"# Flask image\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nRUN useradd -m app\nUSER app\nEXPOSE 5000\nHEALTHCHECK CMD curl -f http://localhost:5000/ || exit 1\nENTRYPOINT [\"python\"]\nCMD [\"app.py\"]\n\n# docker build -t flask-app . && docker run -p 5000:5000 flask-app"}]},
+{t:"Part 4: Docker Networking",c:[
+{t:"Chapter 7: Docker Network Management",a:"What is Docker networking?|Docker network architecture|Bridge network|Host network|None network|Overlay network|Macvlan network|Create custom networks|Inspect Docker networks|Connect containers to networks|Disconnect containers|Container-to-container communication|DNS resolution in Docker|Port mapping|Network troubleshooting",n:"Network aliases|IPAM, subnets and static IPs|Debug with nicolaka/netshoot",p:"Connect two containers|Create a custom bridge network|Connect Nginx with MySQL|Create a multi-container application",x:"docker network create --subnet 172.20.0.0/16 appnet\ndocker run -d --name db --network appnet -e MYSQL_ROOT_PASSWORD=secret mysql:8\ndocker run -d --name web --network appnet -p 80:80 nginx\ndocker exec web getent hosts db     # DNS by container name\ndocker network inspect appnet\ndocker run --rm -it --network appnet nicolaka/netshoot"}]},
+{t:"Part 5: Docker Storage and Volumes",c:[
+{t:"Chapter 8: Docker Storage Management",a:"Docker storage architecture|Container writable layer|What is Docker volume?|Named volumes|Anonymous volumes|Bind mounts|tmpfs mounts|Create volumes|Inspect volumes|Remove volumes|Backup Docker volumes|Restore Docker volumes|Volume sharing between containers|Docker storage drivers|Overlay2 storage driver|Storage troubleshooting",n:"--mount vs -v syntax|Volume drivers (NFS)|Read-only mounts (:ro)",p:"Persistent MySQL database|Nginx website data persistence|Backup and restore database|Share files between containers",x:"docker volume create dbdata\ndocker run -d --name db -v dbdata:/var/lib/mysql -e MYSQL_ROOT_PASSWORD=secret mysql:8\n# backup\ndocker run --rm -v dbdata:/data -v $(pwd):/backup alpine tar czf /backup/db.tgz -C /data .\n# restore\ndocker run --rm -v dbdata:/data -v $(pwd):/backup alpine tar xzf /backup/db.tgz -C /data\n# logical dump\ndocker exec db mysqldump -uroot -psecret --all-databases > all.sql"}]},
+{t:"Part 6: Docker Compose",c:[
+{t:"Chapter 9: Docker Compose: Beginner to Advanced",a:"What is Docker Compose?|Why do we use Compose?|Docker Compose architecture|Install Docker Compose|YAML introduction|Create compose.yaml|Services|Images|Build|Container names|Ports|Volumes|Networks|Environment variables|Restart policies|Depends_on|Healthcheck|Secrets|Configs|Multiple Compose files|Override files|Docker Compose profiles|Docker Compose scaling|Docker Compose logs|Docker Compose troubleshooting",n:".env files and variable interpolation|extends, include and YAML anchors|docker compose watch (live sync)|depends_on with condition: service_healthy",h:["Command","Purpose"],c:[["docker compose up -d","Start stack in background"],["docker compose down","Stop and remove stack"],["docker compose ps","List services"],["docker compose logs","View logs"],["docker compose restart","Restart services"],["docker compose stop","Stop services"],["docker compose start","Start stopped services"],["docker compose build","Build images"],["docker compose pull","Pull images"],["docker compose exec","Run command in service"],["docker compose config","Validate and render config"],["docker compose up --scale web=3","Scale a service",1],["docker compose down -v","Also remove volumes",1],["docker compose --profile debug up","Enable a profile",1],["docker compose -f a.yml -f b.yml up","Merge files",1]],x:"services:\n  web:\n    build: .\n    ports: [\"8080:5000\"]\n    environment:\n      DB_HOST: db\n    depends_on:\n      db: {condition: service_healthy}\n    restart: unless-stopped\n  db:\n    image: mysql:8\n    environment:\n      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/dbpw\n    secrets: [dbpw]\n    volumes: [dbdata:/var/lib/mysql]\n    healthcheck:\n      test: [\"CMD\",\"mysqladmin\",\"ping\",\"-h\",\"localhost\"]\n      interval: 10s\n  debug:\n    image: nicolaka/netshoot\n    profiles: [debug]\nvolumes: {dbdata: {}}\nsecrets: {dbpw: {file: ./dbpw.txt}}"}]},
+{t:"Part 7: Advanced Docker",c:[
+{t:"Chapter 10: Multi-Stage Builds",a:"What is a multi-stage build?|Why use multi-stage builds?|Build stage|Production stage|Reduce image size|Separate development and production images|Multi-stage Node.js application|Multi-stage Python application",n:"Targets with --target|Go example: scratch final image",x:"FROM node:20 AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine AS prod\nCOPY --from=build /app/dist /usr/share/nginx/html\n\n# docker build --target prod -t site ."},
+{t:"Chapter 11: Docker BuildKit",a:"What is BuildKit?|Docker build vs BuildKit|Build cache|Cache optimization|Build secrets|Build arguments|Build context|.dockerignore|Advanced build techniques",n:"Cache mounts|Multi-platform builds with buildx|Remote cache (registry, gha)",x:"# syntax=docker/dockerfile:1\nFROM python:3.12-slim\nRUN --mount=type=cache,target=/root/.cache/pip pip install flask\nRUN --mount=type=secret,id=tok cat /run/secrets/tok >/dev/null\n\n# docker build --secret id=tok,src=token.txt -t app .\n# docker buildx build --platform linux/amd64,linux/arm64 -t me/app --push .\n# .dockerignore: .git  node_modules  *.log  .env"},
+{t:"Chapter 12: Docker Security",a:"Docker security architecture|Container isolation|Linux namespaces|Linux cgroups|Root vs non-root containers|Docker capabilities|Seccomp|AppArmor|SELinux|Read-only containers|Docker secrets|Image vulnerability scanning|Docker Content Trust|Image security best practices|Container security troubleshooting",n:"Trivy and Docker Scout scanning|--security-opt no-new-privileges|Never mount docker.sock|CIS Docker Benchmark",x:"docker run -d --read-only --tmpfs /tmp --cap-drop ALL --cap-add NET_BIND_SERVICE \\\n  --security-opt no-new-privileges --user 1000:1000 nginxinc/nginx-unprivileged\ntrivy image nginx:latest\ndocker scout cves nginx:latest\nexport DOCKER_CONTENT_TRUST=1 && docker pull alpine"}]},
+{t:"Part 8: Docker Registry",c:[
+{t:"Chapter 13: Docker Registry Management",a:"What is Docker Registry?|Docker Hub|Public repositories|Private repositories|Docker login|Docker logout|Docker tag|Docker push|Docker pull|Create private registry|Run local Docker registry|Push images to private registry|Pull images from private registry|Amazon ECR|Azure Container Registry|Google Artifact Registry",n:"GitHub Container Registry (ghcr.io)|Harbor|TLS and basic auth for registry:2",x:"docker run -d -p 5000:5000 --name registry -v regdata:/var/lib/registry registry:2\ndocker tag nginx localhost:5000/nginx:v1\ndocker push localhost:5000/nginx:v1\ncurl localhost:5000/v2/_catalog\n# AWS ECR\naws ecr get-login-password | docker login --username AWS --password-stdin ACCT.dkr.ecr.REGION.amazonaws.com"}]},
+{t:"Part 9: Docker Monitoring and Troubleshooting",c:[
+{t:"Chapter 14: Monitoring Docker",a:"Docker stats|Docker events|Docker logs|Container health checks|CPU monitoring|Memory monitoring|Disk monitoring|Network monitoring|Prometheus with Docker|Grafana with Docker|cAdvisor|Docker logging drivers|Centralized logging|Container troubleshooting",n:"Loki and Promtail|Alerting with Alertmanager",x:"docker stats --no-stream\ndocker events --filter event=die\ndocker system df -v\ndocker run -d --name cadvisor -p 8081:8080 -v /:/rootfs:ro -v /var/run:/var/run:ro \\\n  -v /sys:/sys:ro -v /var/lib/docker/:/var/lib/docker:ro gcr.io/cadvisor/cadvisor\n# prometheus.yml scrape: targets: [\"cadvisor:8080\"]"},
+{t:"Chapter 15: Docker Troubleshooting",a:"Container exits immediately|Container restart loop|Port already allocated|Image pull errors|Docker daemon errors|Permission denied|Docker network issues|Volume permission issues|Out-of-memory errors|Disk space issues|Docker build failures|Docker Compose errors|Container DNS issues|Application connectivity issues",h:["Symptom","First check"],c:[["Exits immediately","docker logs; the main process must stay in foreground"],["Restart loop","docker inspect for ExitCode, then logs"],["Port already allocated","ss -tulpn | grep PORT"],["Exit code 137","OOM kill: raise -m or fix leak"],["Permission denied","groups; /var/run/docker.sock; volume UID"],["No space left","docker system df, then docker system prune"],["Cannot reach other container","Same network? Use name, not localhost"]],n:"journalctl -u docker for daemon issues",x:"docker logs --tail 50 c1\ndocker inspect -f '{{.State.OOMKilled}} {{.State.ExitCode}}' c1\nsudo journalctl -u docker --since '10 min ago'\ndocker run --rm -it --entrypoint sh myimage   # debug a crashing image"}]},
+{t:"Part 10: Docker with DevOps Tools",c:[
+{t:"Chapter 16: Docker + Git/GitHub",a:"Git introduction|Git repository management|Dockerfile in GitHub|Push Docker projects to GitHub|Git branching|Pull requests|Team-based Docker development",n:"Conventional commits|Branch protection and required checks",x:"git init && git add Dockerfile compose.yaml .dockerignore\ngit commit -m \"feat: add Flask Dockerfile\"\ngit branch -M main\ngit remote add origin git@github.com:you/flask-docker.git\ngit push -u origin main\ngit switch -c feature/healthcheck"},
+{t:"Chapter 17: Docker + Jenkins",a:"Jenkins introduction|Jenkins installation|Jenkins Docker integration|Install Docker plugin|Jenkins pipeline|Build Docker images through Jenkins|Push images to Docker Hub|Automated container deployment|Jenkins CI/CD pipeline",n:"Credentials binding for registry login|Docker agents in pipelines",x:"pipeline {\n  agent any\n  environment { IMG = \"myuser/app:${BUILD_NUMBER}\" }\n  stages {\n    stage('Build'){ steps { sh 'docker build -t $IMG .' } }\n    stage('Push'){ steps {\n      withCredentials([usernamePassword(credentialsId:'dockerhub',usernameVariable:'U',passwordVariable:'P')]){\n        sh 'echo $P | docker login -u $U --password-stdin && docker push $IMG' } } }\n    stage('Deploy'){ steps { sh 'docker rm -f app || true; docker run -d --name app -p 80:5000 $IMG' } }\n  }\n}"},
+{t:"Chapter 18: Docker + GitHub Actions",a:"GitHub Actions introduction|Workflow files|YAML configuration|Build Docker images|Push images to Docker Hub|Automated testing|CI/CD pipelines|Deploy Docker applications",n:"Repository secrets|Build cache with type=gha",x:"name: ci\non: {push: {branches: [main]}}\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: docker/login-action@v3\n        with: {username: \"${{ secrets.DH_USER }}\", password: \"${{ secrets.DH_TOKEN }}\"}\n      - uses: docker/build-push-action@v6\n        with: {push: true, tags: \"myuser/app:latest\", cache-from: type=gha, cache-to: \"type=gha,mode=max\"}"},
+{t:"Chapter 19: Docker + Ansible",a:"Ansible introduction|Ansible Docker modules|Install Docker using Ansible|Deploy containers using Ansible|Manage Docker Compose using Ansible|Automate container deployment",n:"Inventory and vault for secrets",x:"- hosts: web\n  become: true\n  tasks:\n    - name: Install Docker\n      apt: {name: docker.io, state: present, update_cache: yes}\n    - name: Run nginx\n      community.docker.docker_container:\n        name: web\n        image: nginx:alpine\n        ports: [\"80:80\"]\n        restart_policy: unless-stopped"},
+{t:"Chapter 20: Docker + Terraform",a:"Terraform introduction|Docker provider|Create Docker containers using Terraform|Create Docker images|Manage Docker networks|Manage Docker volumes|Infrastructure automation",n:"State, plan and apply workflow",x:"terraform {\n  required_providers { docker = { source = \"kreuzwerker/docker\" } }\n}\nresource \"docker_image\" \"nginx\" { name = \"nginx:alpine\" }\nresource \"docker_container\" \"web\" {\n  name  = \"web\"\n  image = docker_image.nginx.image_id\n  ports { internal = 80 external = 8080 }\n}\n# terraform init && terraform apply"}]},
+{t:"Part 11: Real-Time Docker Projects",c:[
+{t:"Hands-on projects (15)",h:["Project","Level"],c:[["1. Run Nginx web server","Beginner"],["2. Apache web server","Beginner"],["3. MySQL database container","Beginner"],["4. PHP + MySQL application","Intermediate"],["5. Python Flask application","Intermediate"],["6. Node.js application","Intermediate"],["7. React + Node.js application","Intermediate"],["8. MERN stack application","Advanced"],["9. WordPress + MySQL","Intermediate"],["10. Nginx + Redis application","Advanced"],["11. Jenkins + Docker CI/CD","Advanced"],["12. Prometheus + Grafana monitoring","Advanced"],["13. Docker private registry","Advanced"],["14. Three-tier web application","Advanced"],["15. Complete automated CI/CD deployment","Enterprise-level"]],x:"# Project 9: WordPress + MySQL\nservices:\n  db:\n    image: mysql:8\n    environment: {MYSQL_DATABASE: wp, MYSQL_USER: wp, MYSQL_PASSWORD: wp, MYSQL_ROOT_PASSWORD: root}\n    volumes: [db:/var/lib/mysql]\n  wordpress:\n    image: wordpress\n    ports: [\"8080:80\"]\n    environment: {WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp}\n    depends_on: [db]\nvolumes: {db: {}}"}]},
+{t:"Part 12: Docker with Kubernetes",c:[
+{t:"Chapter 21: Kubernetes next steps",a:"Introduction to Kubernetes|Docker vs Kubernetes|Kubernetes architecture|Master and worker nodes|Pods|Deployments|ReplicaSets|Services|ConfigMaps|Secrets|Namespaces|Persistent Volumes|Persistent Volume Claims|Ingress|Helm|Kubernetes monitoring|Docker image deployment in Kubernetes|Kubernetes troubleshooting",n:"kubectl basics|Local clusters: kind, minikube",x:"kubectl create deployment web --image=myuser/app:v1.0 --replicas=3\nkubectl expose deployment web --port=80 --type=NodePort\nkubectl get pods -o wide\nkubectl describe pod POD\nkubectl logs -f deploy/web\nkubectl rollout undo deploy/web"}]},
+{t:"Bonus: Added Topics",c:[
+{t:"Chapter 22: Swarm, Podman and Cheat Sheet",n:"Docker Swarm: init, services, stacks|Podman vs Docker|Dev Containers in VS Code|Docker Desktop extensions|Image size tuning with dive|Docker interview questions",x:"docker swarm init\ndocker service create --name web --replicas 3 -p 80:80 nginx\ndocker service scale web=5\ndocker stack deploy -c compose.yaml mystack\n\n# Interview: CMD vs ENTRYPOINT? ENTRYPOINT is the fixed executable;\n# CMD supplies default arguments that docker run can override.\n# Interview: COPY vs ADD? COPY copies files; ADD also extracts tar and fetches URLs."}]}
+];
+const SCHED=[["Week 1","Docker fundamentals and installation"],["Week 2","Docker commands and containers"],["Week 3","Docker images and Dockerfile"],["Week 4","Docker networking"],["Week 5","Docker volumes and storage"],["Week 6","Docker Compose"],["Week 7","Advanced Docker and BuildKit"],["Week 8","Docker security and registry"],["Week 9","Monitoring and troubleshooting"],["Week 10","Jenkins and Docker CI/CD"],["Week 11","GitHub Actions, Ansible and Terraform"],["Week 12","Real-world projects"]];
+const SKILLS="Docker architecture|Docker installation and configuration|50+ important Docker commands|Container lifecycle management|Dockerfile writing|Docker image optimization|Docker networking|Docker volumes|Docker Compose|Multi-stage builds|Docker security|Docker Hub and private registries|Jenkins CI/CD with Docker|Prometheus and Grafana monitoring|Real-world deployment projects";
+P.push({t:"Learning Schedule and Job Skills",c:[{t:"12-week learning schedule",h:["Week","Topics"],c:SCHED,x:"# Daily habit: practise every command in your Ubuntu terminal\nmkdir -p ~/docker-lab && cd ~/docker-lab\n# Focus: Dockerfile, networking, volumes, Compose and CI/CD"},{t:"What a DevOps fresher must know",a:SKILLS}]});
+
+const $=s=>document.querySelector(s),main=$("#main"),nav=$("#nav");
+let done={};try{done=JSON.parse(localStorage.getItem("dk")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("dk",JSON.stringify(done))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let total=0;
+const A={
+"What is a Docker image?":["A Docker image is a read-only template that contains your app code, runtime, libraries, tools and settings. It is like an installer or a blueprint. A container is a running copy created from an image, and you can start many containers from one image.","docker pull nginx            # download the image\ndocker images                # list images\ndocker run -d nginx          # container from that image"],
+"Docker image architecture":["An image has three parts: a manifest (the list of layers and platform), a config (environment variables, default command, exposed ports) and the layers themselves. Each layer is identified by a SHA256 digest, so Docker can verify and share it.","docker image inspect nginx\ndocker manifest inspect nginx"],
+"Image layers":["Every Dockerfile instruction such as FROM, RUN or COPY creates a read-only layer. Layers are stacked and shared between images, so a common base is stored and downloaded only once. A running container adds one thin writable layer on top.","FROM ubuntu:24.04     # layer 1 (base)\nRUN apt-get update    # layer 2\nCOPY app /app         # layer 3"],
+"Image pull and push":["pull downloads an image from a registry to your machine. push uploads your own image so others or servers can pull it. For push you must log in, and the image name must start with your username or registry address.","docker login\ndocker pull python:3.12-slim\ndocker push myuser/app:v1"],
+"Image tagging":["A tag labels a version of an image, such as app:v1 or nginx:1.27. One image can have many tags. If you give no tag Docker uses latest, which changes over time, so pin a version in production.","docker tag app:latest myuser/app:v1.0\ndocker images myuser/app"],
+"Image naming conventions":["The full name is registry/namespace/repository:tag, for example ghcr.io/acme/web:1.4. When you write only nginx, Docker means docker.io/library/nginx:latest. Use lowercase letters, digits, dots, dashes and underscores.","docker pull ghcr.io/acme/web:1.4"],
+"Image history":["docker history lists every layer of an image, the command that made it and its size. Use it to see what makes an image large or how someone built it.","docker history nginx:alpine"],
+"Image inspection":["docker image inspect prints JSON details: layers, environment, exposed ports, entrypoint, CPU architecture and size. Add -f to print a single field.","docker image inspect -f '{{.Config.ExposedPorts}}' nginx"],
+"Image removal":["docker rmi removes an image and fails if a container still uses it. Dangling images are untagged leftovers from rebuilds. Prune removes them, and prune -a removes every unused image.","docker rmi nginx:alpine\ndocker image prune\ndocker image prune -a"],
+"Image optimization":["Smaller images pull faster and have fewer vulnerabilities. Use slim or alpine bases, multi-stage builds, combine related RUN commands, delete package caches in the same layer and add a .dockerignore file.","RUN apt-get update && apt-get install -y --no-install-recommends curl \\\n && rm -rf /var/lib/apt/lists/*"],
+"Image caching":["Docker reuses a layer when its instruction and input files have not changed. When one layer changes, every layer after it is rebuilt. So copy the dependency file and install first, then copy the source code.","COPY requirements.txt .       # changes rarely\nRUN pip install -r requirements.txt\nCOPY . .                      # changes often"],
+"Docker image lifecycle":["Write a Dockerfile, build the image, tag it, push it to a registry, pull it on the server, run it as a container, then release a new tag for updates and remove old versions.","docker build -t app:v1 .\ndocker push myuser/app:v1\ndocker run -d myuser/app:v1"],
+"Official vs custom images":["Official images such as nginx, mysql and python are curated, documented and security-checked by Docker and the upstream project. Custom images are the ones you build, usually starting FROM an official image and adding your own app.","FROM nginx:alpine\nCOPY site/ /usr/share/nginx/html"],
+"Docker Hub repositories":["A repository on Docker Hub holds all tags of one image, for example myuser/app. Public repositories can be pulled by anyone. You create one on the website or simply by pushing to a new name.","docker push myuser/app:v1"],
+"Private image repositories":["A private repository needs docker login before anyone can pull. Docker Hub allows some private repositories on free plans. Companies also use their own registry:2, Harbor, Amazon ECR, Azure ACR or Google Artifact Registry.","docker login registry.example.com\ndocker pull registry.example.com/team/app:v1"],
+"What is a Docker container?":["A container is a running, isolated process created from an image. It has its own filesystem, network and process list but shares the host kernel, so it starts in seconds.","docker run -d --name web nginx"],
+"Container lifecycle":["A container moves through created, running, paused, stopped (exited) and removed. docker create makes it, start runs it, pause freezes it, stop ends it and rm deletes it.","docker create --name c1 nginx\ndocker start c1\ndocker stop c1\ndocker rm c1"],
+"Create a container":["docker create builds the container from an image but does not start it. docker run does create plus start in one step.","docker create --name c1 nginx"],
+"Run a container in detached mode":["The -d flag runs the container in the background and prints its ID, so your terminal stays free.","docker run -d nginx"],
+"Interactive containers":["Use -i (keep input open) and -t (give a terminal) together to work inside a container like a normal shell. Add --rm to delete it when you exit.","docker run -it --rm ubuntu bash"],
+"Container naming":["Docker gives random names unless you set one with --name. Names must be unique and let you write docker stop web instead of using the ID.","docker run -d --name web nginx"],
+"Container port mapping":["-p host:container publishes a container port on the host so outside clients can reach it. Without it the port is reachable only from other containers on the same network.","docker run -d -p 8080:80 nginx\ncurl localhost:8080"],
+"Container restart policies":["A restart policy tells Docker what to do when a container stops: no (default), on-failure, always or unless-stopped. unless-stopped is the usual choice for services.","docker run -d --restart unless-stopped nginx"],
+"Container logs":["docker logs shows what the main process wrote to stdout and stderr. Use -f to follow live and --tail to see the last lines.","docker logs -f --tail 50 web"],
+"Container inspection":["docker inspect prints full JSON about a container: IP address, mounts, environment, state and exit code. Use -f to pick one value.","docker inspect -f '{{.NetworkSettings.IPAddress}}' web"],
+"Execute commands inside containers":["docker exec runs a new command inside a running container, most often a shell for debugging. It does not restart the container.","docker exec -it web bash"],
+"Copy files between host and container":["docker cp copies files in either direction between your host and a container, even a stopped one. For regular sharing use a volume instead.","docker cp ./index.html web:/usr/share/nginx/html/\ndocker cp web:/etc/nginx/nginx.conf ."],
+"Pause and unpause containers":["pause freezes all processes in a container using cgroups without stopping it, and unpause resumes them. Memory stays in use while paused.","docker pause web\ndocker unpause web"],
+"Container resource limits":["Limits stop one container from using all of the host. -m caps memory and --cpus caps CPU. A container that exceeds its memory limit is killed with exit code 137.","docker run -d -m 256m --cpus 0.5 nginx\ndocker stats"],
+"Container troubleshooting":["Check in order: docker ps -a for the state, docker logs for errors, docker inspect for the exit code and OOMKilled, then docker exec to look inside.","docker ps -a\ndocker logs web\ndocker inspect -f '{{.State.ExitCode}}' web"]
+};
+const S=`System requirements=64-bit Linux with a supported kernel (3.10 or newer, ideally 5.x), 2 GB or more RAM, and root or sudo access.
+Install Docker on Ubuntu=Add Docker's official apt repository and install docker-ce, or run the get.docker.com script on test machines.
+Install Docker on RHEL/Rocky Linux=Add the Docker CE repository with dnf config-manager, then dnf install docker-ce and enable the service. Podman is the default there.
+Install Docker on Debian=Add Docker's apt repository for Debian, then apt install docker-ce docker-ce-cli containerd.io.
+Install Docker Engine=Docker Engine is docker-ce (the daemon), docker-ce-cli and containerd.io. Install from the official repository to get updates.
+Install Docker Compose=Install the docker-compose-plugin package, then check it with docker compose version.
+Docker post-installation configuration=Enable the service, allow non-root use, and set log rotation and the data directory in /etc/docker/daemon.json.
+Docker service management=Use systemctl start, stop, restart and status docker, and journalctl -u docker to read daemon logs.
+Verify Docker installation=Run docker version, docker info and docker run hello-world.
+Configure Docker to start automatically=sudo systemctl enable docker, or enable --now to also start it immediately.
+Run Docker without sudo=Add your user to the docker group with usermod -aG docker, then log out and in. The group gives root-level power, so share it carefully.
+Troubleshoot Docker installation=Check systemctl status docker and journalctl, confirm the kernel and repository, remove old conflicting packages such as docker.io, and fix socket permissions.
+What is Dockerfile?=A text file of instructions that Docker follows to build an image automatically, so builds are repeatable and can be kept in Git.
+Dockerfile syntax=Each line is INSTRUCTION arguments. Instructions are written in capitals by convention, # starts a comment, and the file is named Dockerfile with no extension.
+FROM instruction=Sets the base image every Dockerfile starts from, for example FROM python:3.12-slim. FROM scratch starts empty.
+WORKDIR instruction=Sets the working directory for later RUN, COPY and CMD steps and creates it if missing. Prefer it over cd.
+COPY instruction=Copies files from the build context into the image: COPY src dest. It is simple and predictable, so prefer it over ADD.
+ADD instruction=Like COPY but can also fetch a URL and auto-extract local tar files. Use it only when you need those extras.
+RUN instruction=Executes a command at build time and saves the result as a new layer, for example installing packages. Chain commands with && to keep layers few.
+CMD instruction=Sets the default command when a container starts. Arguments to docker run override it, and only the last CMD counts.
+ENTRYPOINT instruction=Sets the fixed executable of the container. CMD or docker run arguments are appended to it. Use the exec (JSON array) form so signals work.
+EXPOSE instruction=Documents which port the app listens on. It does not publish the port; you still need -p when running.
+ENV instruction=Sets environment variables available at build time and in the running container, such as ENV APP_ENV=prod.
+ARG instruction=Defines a build-time variable passed with --build-arg. It is not available in the running container unless copied into ENV.
+USER instruction=Sets the user for later instructions and for the container process. Run as a non-root user for better security.
+VOLUME instruction=Declares a mount point that keeps data outside the container layer, so it survives container removal.
+LABEL instruction=Adds metadata key-value pairs such as maintainer or version, which you can read with docker inspect.
+HEALTHCHECK instruction=Tells Docker how to test whether the app works, so the container shows as healthy or unhealthy.
+SHELL instruction=Changes the default shell used by shell-form RUN, CMD and ENTRYPOINT, for example bash instead of sh.
+STOPSIGNAL instruction=Sets the signal sent to stop the container, such as SIGTERM or SIGQUIT, for graceful shutdown.
+ONBUILD instruction=Registers an instruction that runs later, when another image is built FROM this one. Useful for base images.
+Dockerfile best practices=Use small pinned official bases, order layers for cache, use multi-stage builds, add .dockerignore, run as non-root, and keep one concern per container.
+What is Docker networking?=The system that lets containers talk to each other, the host and the internet using virtual networks and built-in DNS.
+Docker network architecture=Docker creates virtual interfaces and bridges on the host, uses iptables for NAT and port publishing, and plugs in drivers such as bridge, host, overlay and macvlan.
+Bridge network=The default driver. Containers on one host get private IPs on a virtual bridge and reach the internet through NAT. User-defined bridges add name-based DNS.
+Host network=The container shares the host network stack directly, with no isolation or port mapping. It is fast, but ports can clash with the host.
+None network=The container has only a loopback interface and no external network. Use it for fully isolated jobs.
+Overlay network=Connects containers across several Docker hosts, as used by Swarm, by wrapping traffic in VXLAN.
+Macvlan network=Gives each container its own MAC and IP address on your physical LAN, so it looks like a separate device.
+Create custom networks=docker network create name makes a user-defined network, optionally with a subnet and driver. It is the recommended way to connect apps.
+Inspect Docker networks=docker network ls lists networks, and docker network inspect shows subnet, gateway and connected containers.
+Connect containers to networks=Use --network at run time, or docker network connect for a running container. A container can join several networks.
+Disconnect containers=docker network disconnect removes a running container from a network without stopping it.
+Container-to-container communication=Containers on the same user-defined network reach each other by name and internal port. No -p publishing is needed.
+DNS resolution in Docker=Docker runs an embedded DNS server at 127.0.0.11 on user-defined networks, resolving container names and aliases to IPs.
+Port mapping=-p host:container publishes a port through NAT, for example -p 8080:80. Bind to one address with -p 127.0.0.1:8080:80.
+Network troubleshooting=Check both containers are on the same network, use the name and not localhost, inspect the network, and test with ping, curl or nicolaka/netshoot.
+Docker storage architecture=Images are read-only layers. Each container gets a thin writable layer, and data you must keep goes into volumes, bind mounts or tmpfs.
+Container writable layer=The top layer where a container writes files. It is deleted with the container and is slower than a volume.
+What is Docker volume?=Storage managed by Docker, kept under /var/lib/docker/volumes, that lives independently of any container.
+Named volumes=Volumes you create with a name, like dbdata, and mount by name. Best for databases and other persistent data.
+Anonymous volumes=Volumes with a random name, created when you mount a path without a name. They are easy to lose, so prefer named volumes.
+Bind mounts=Mount a specific host folder or file into the container. Great for development because changes appear instantly.
+tmpfs mounts=Store data in host memory only. It is fast, never written to disk, and gone when the container stops. Good for secrets and temp files.
+Create volumes=docker volume create name, or let docker run -v name:/path create it automatically.
+Inspect volumes=docker volume inspect shows the driver and mount point, and docker volume ls lists all volumes.
+Remove volumes=docker volume rm name removes one, and docker volume prune removes all unused volumes. Deleted data cannot be recovered.
+Backup Docker volumes=Run a temporary container that mounts the volume and a host folder, then tar the data into the host folder.
+Restore Docker volumes=Run a temporary container with a new volume and extract the backup tar into it.
+Volume sharing between containers=Mount the same named volume in several containers, or use --volumes-from. Take care with simultaneous writes.
+Docker storage drivers=The driver builds the layered filesystem, such as overlay2, btrfs or zfs. Check yours with docker info.
+Overlay2 storage driver=The default and recommended Linux driver. It merges read-only lower layers and a writable upper layer using OverlayFS.
+Storage troubleshooting=Check docker system df for space, fix volume permissions with the right UID, confirm the mount path, and prune unused data.
+What is Docker Compose?=A tool to define and run multi-container applications from one YAML file.
+Why do we use Compose?=One command starts the whole stack with its networks, volumes and settings, instead of many long docker run commands.
+Docker Compose architecture=The docker compose CLI reads compose.yaml, creates a project with its own network and volumes, and calls the Docker Engine API for each service.
+YAML introduction=YAML uses indentation (spaces, never tabs) for structure, key: value pairs, and a dash for list items.
+Create compose.yaml=Create a file named compose.yaml with a services section. Each service is one container definition.
+Services=Each entry under services is a container, such as web or db, with its own image, ports and settings.
+Images=image: nginx:alpine tells Compose which image to pull and run for the service.
+Build=build: . builds the image from a Dockerfile in that folder. You can also set context, dockerfile and args.
+Container names=container_name sets a fixed name. By default Compose names containers project-service-1, which also allows scaling.
+Ports=The ports key publishes container ports on the host, for example 8080:80. Quote the values in YAML.
+Volumes=The volumes key mounts named volumes or host paths into a service. Declare named volumes in the top-level volumes section.
+Networks=Compose creates a default network so services reach each other by service name. Add custom networks to separate tiers.
+Environment variables=Set them with environment or env_file, and keep shared values in a .env file that Compose reads automatically.
+Restart policies=restart: unless-stopped brings the service back after crashes or reboots.
+Depends_on=Controls start order between services. Use condition: service_healthy to wait until a dependency is really ready.
+Healthcheck=Defines a test command, interval and retries so Compose knows when a service is healthy.
+Secrets=Pass sensitive values as files mounted under /run/secrets instead of plain environment variables.
+Configs=Mount configuration files into services, managed separately from the image.
+Multiple Compose files=Combine files with -f a.yml -f b.yml. Later files override and extend earlier ones.
+Override files=compose.override.yaml is merged automatically, so you keep dev changes apart from the base file.
+Docker Compose profiles=Tag services with profiles and start them only on demand, such as --profile debug.
+Docker Compose scaling=docker compose up --scale web=3 runs several copies of a service. Do not set a fixed container_name or host port on scaled services.
+Docker Compose logs=docker compose logs -f service follows the combined log output of the stack.
+Docker Compose troubleshooting=Run docker compose config to validate, check logs and ps, watch for YAML indentation errors, and use down -v to reset volumes.
+What is a multi-stage build?=A Dockerfile with several FROM lines. Earlier stages build the app, and the last stage copies in only the results.
+Why use multi-stage builds?=Compilers and dev tools stay out of the final image, so it is smaller, faster to pull and has less attack surface.
+Build stage=The first stage with full tools, such as node or golang, where you install dependencies and compile.
+Production stage=The final lean stage, such as nginx:alpine or distroless, that copies artifacts with COPY --from=build.
+Reduce image size=Leave build tools behind and use alpine or distroless bases. Many images shrink from over 1 GB to under 100 MB.
+Separate development and production images=Name stages dev and prod and choose one with --target. The dev stage keeps debug tools and hot reload.
+Multi-stage Node.js application=Build with npm ci and npm run build in a node stage, then serve the dist files from nginx or run only production dependencies.
+Multi-stage Python application=Install dependencies in a builder stage, often into a virtualenv or wheels, then copy them into a python slim final stage.
+What is BuildKit?=Docker's modern build engine, the default in current Docker, with parallel steps, better caching and extra features.
+Docker build vs BuildKit=The legacy builder runs steps one by one. BuildKit skips unused stages, runs independent steps in parallel and supports secrets and cache mounts.
+Build cache=Docker stores layers from earlier builds and reuses them when instructions and inputs have not changed.
+Cache optimization=Order instructions from least to most changing, use cache mounts for package managers, and share cache through a registry in CI.
+Build secrets=--secret passes a token to a single RUN step without saving it in any layer or in the image history.
+Build arguments=ARG with --build-arg sets values at build time, such as versions. Never pass passwords this way because they show in history.
+Build context=The folder sent to the builder, usually the dot at the end of docker build. A large context slows builds.
+.dockerignore=Lists files excluded from the context, like .git, node_modules and .env, for faster and safer builds.
+Advanced build techniques=Multi-platform images with buildx, remote cache, bake files, heredocs in Dockerfiles and SSH mounts for private repositories.
+Docker security architecture=Layers of defense: namespaces and cgroups isolate containers, capabilities and seccomp limit privileges, and the daemon runs as root unless you use rootless mode.
+Container isolation=Containers are isolated by the kernel, not by a hypervisor, so a kernel bug can affect all of them. VMs isolate more strongly.
+Linux namespaces=Give each container its own view of processes (PID), network, mounts, hostname, users and IPC.
+Linux cgroups=Control groups limit and account for the CPU, memory, disk I/O and process count of each container.
+Root vs non-root containers=Root in a container is dangerous if it escapes. Use USER in the Dockerfile or --user to run as an unprivileged account.
+Docker capabilities=Root's powers are split into capabilities. Drop all with --cap-drop ALL and add back only what you need.
+Seccomp=A filter that blocks risky system calls. Docker applies a default profile, and you can supply your own.
+AppArmor=A Linux security module (Ubuntu, Debian) that restricts file and network access per container using profiles.
+SELinux=A mandatory access control system on RHEL and Rocky Linux. Use the :z or :Z label on bind mounts so containers can access them.
+Read-only containers=--read-only makes the root filesystem unwritable, so attackers cannot change files. Add tmpfs for temp paths that must be writable.
+Docker secrets=Sensitive data is delivered as files in /run/secrets (Swarm and Compose) instead of environment variables or image layers.
+Image vulnerability scanning=Tools like Trivy, Docker Scout or Grype compare image packages against known CVEs. Scan in CI before you push.
+Docker Content Trust=Signs images and verifies signatures on pull when DOCKER_CONTENT_TRUST=1, so you only run images from trusted publishers.
+Image security best practices=Use minimal pinned official bases, scan regularly, keep secrets out of images, run non-root, update often and sign images.
+Container security troubleshooting=Permission denied errors often come from non-root users, read-only filesystems, dropped capabilities, seccomp, AppArmor or SELinux labels. Check the logs and audit logs.
+What is Docker Registry?=A server that stores and distributes Docker images. You push images to it and pull them from it, like GitHub for images.
+Docker Hub=The default public registry run by Docker, home of official images and your own public or private repositories.
+Public repositories=Anyone can pull images from them without logging in. Good for open source and shared base images.
+Private repositories=Only authorized users can pull or push. Use them for company code and require docker login.
+Docker login=docker login stores credentials for a registry. Use access tokens instead of passwords, and --password-stdin in scripts.
+Docker logout=docker logout removes the saved credentials for a registry from your machine.
+Docker tag=docker tag source target gives an image another name, such as adding your registry and version before pushing.
+Docker push=docker push registry/user/app:tag uploads the image layers. Layers that already exist on the registry are skipped.
+Docker pull=docker pull downloads an image and its layers. You can pull by tag or by digest.
+Create private registry=Run your own registry with the registry:2 image, then add TLS and authentication before using it beyond testing.
+Run local Docker registry=docker run -d -p 5000:5000 --name registry registry:2 starts a registry on localhost:5000. Add a volume to keep images.
+Push images to private registry=Tag the image with the registry address, for example localhost:5000/app:v1, then docker push it.
+Pull images from private registry=docker pull registry-address/app:v1 after docker login. Remote HTTP registries need TLS or an insecure-registries setting.
+Amazon ECR=AWS's managed registry. Log in with aws ecr get-login-password piped to docker login, then tag and push to the account URL.
+Azure Container Registry=Azure's managed registry. Use az acr login, then push to name.azurecr.io/repo:tag.
+Google Artifact Registry=Google Cloud's registry for images and packages. Configure auth with gcloud auth configure-docker and push to region-docker.pkg.dev.
+Docker stats=Live CPU, memory, network and disk I/O per container. Use --no-stream for a single snapshot.
+Docker events=Streams daemon events such as start, die and oom. Filter them to catch crashes.
+Docker logs=Shows a container's stdout and stderr. Use -f to follow, --tail for the last lines and --since for a time range.
+Container health checks=A HEALTHCHECK runs a command regularly and marks the container healthy or unhealthy, visible in docker ps.
+CPU monitoring=Watch the CPU percent in docker stats, set limits with --cpus, and look for throttling in cAdvisor or Prometheus.
+Memory monitoring=Track usage against the limit in docker stats. Hitting the limit triggers an OOM kill with exit code 137.
+Disk monitoring=docker system df shows space used by images, containers and volumes. Prune unused data and rotate logs.
+Network monitoring=Watch the NET I/O column in docker stats, and use cAdvisor or tools like tcpdump and netshoot for traffic details.
+Prometheus with Docker=Prometheus scrapes metrics on a schedule and stores them. Run it as a container with a prometheus.yml pointing to cAdvisor or exporters.
+Grafana with Docker=Grafana draws dashboards and alerts from Prometheus data. Run it on port 3000 and add Prometheus as a data source.
+cAdvisor=Google's container advisor. It exposes per-container CPU, memory, network and disk metrics for Prometheus.
+Docker logging drivers=Choose where logs go: json-file (default), local, syslog, journald, fluentd or gelf. Set per container or in daemon.json.
+Centralized logging=Ship logs from all hosts to one place such as Loki, ELK or Graylog, so you can search and alert across containers.
+Container exits immediately=The main process ended. Check docker logs, make sure the command runs in the foreground, and fix a wrong CMD or missing config.
+Container restart loop=It crashes and the restart policy starts it again. Read the logs and exit code, then fix the crash instead of hiding it.
+Port already allocated=Another process or container uses that host port. Find it with ss -tulpn or docker ps, then stop it or choose another port.
+Image pull errors=Causes include a wrong name or tag, no login for private images, rate limits, DNS or proxy problems, or the wrong CPU architecture.
+Docker daemon errors=Check systemctl status docker and journalctl -u docker, validate daemon.json, and confirm disk space and the socket.
+Permission denied=Usually your user is not in the docker group, or a file or volume has the wrong owner. Check the socket permissions and UIDs.
+Docker network issues=Confirm containers share a network, use names not localhost, inspect the network, and check firewall rules and subnet clashes.
+Volume permission issues=The user inside the container has a different UID than the volume owner. Use chown, --user, or set the correct mode on the folder.
+Out-of-memory errors=Exit code 137 or OOMKilled true. Raise the memory limit, find the leak, or tune the app memory settings.
+Disk space issues=Run docker system df, then prune images, stopped containers and unused volumes, and set log rotation.
+Docker build failures=Read the failing step, test the command in a shell, check the build context and .dockerignore, and try --no-cache.
+Docker Compose errors=Validate with docker compose config, fix YAML indentation and variable names, and check service names and ports.
+Container DNS issues=Test with nslookup in the container, check /etc/resolv.conf, use a user-defined network, or set dns in daemon.json.
+Application connectivity issues=Check the app listens on 0.0.0.0, the port is published, the target name and network are right, and no firewall blocks it.
+Git introduction=Git is a version control system that records every change to your files so you can compare, undo and collaborate.
+Git repository management=Use git init, add, commit, status and log to track work, and remotes such as GitHub to share it.
+Dockerfile in GitHub=Store the Dockerfile, compose.yaml and .dockerignore in the repository so builds are versioned and CI can use them.
+Push Docker projects to GitHub=Commit your files, add a remote and run git push. Never commit secrets or .env files.
+Git branching=Branches let you work on features separately. Create one with git switch -c, then merge it back into main.
+Pull requests=A pull request proposes merging a branch, so teammates can review code and CI can build the image first.
+Team-based Docker development=Agree on one base image and versions, use Compose for the same environment, protect main with reviews, and tag releases.
+Jenkins introduction=Jenkins is an open-source automation server that runs build, test and deploy jobs, often triggered by Git changes.
+Jenkins installation=Install Java and Jenkins from its package repository, or run the jenkins/jenkins image. It listens on port 8080.
+Jenkins Docker integration=Give Jenkins access to Docker by installing the Docker CLI and allowing the docker socket, or use Docker agents. Mind the security risk of the socket.
+Install Docker plugin=Install Docker Pipeline and related plugins from Manage Jenkins, then Plugins, so pipelines can use docker commands and agents.
+Jenkins pipeline=A Jenkinsfile describes stages like Build, Test and Deploy as code stored in your repository.
+Build Docker images through Jenkins=A stage runs docker build with a tag such as the build number, so every build produces a traceable image.
+Push images to Docker Hub=Store credentials securely, log in with --password-stdin, then run docker push for the tagged image.
+Automated container deployment=A deploy stage stops the old container and runs the new image, or connects over SSH to a server or runs docker compose up -d.
+Jenkins CI/CD pipeline=A full flow: a commit triggers Jenkins, which builds, tests, pushes the image and deploys it automatically.
+GitHub Actions introduction=GitHub's built-in CI/CD. Workflows run on GitHub-hosted runners when events such as pushes happen.
+Workflow files=YAML files in .github/workflows. Each defines triggers (on), jobs and steps.
+YAML configuration=Use indentation for structure, with the on, jobs, runs-on and steps keys. Steps use uses for actions or run for commands.
+Build Docker images=Use docker/build-push-action or run docker build. The buildx and setup actions are available.
+Automated testing=Run tests in a job before building, or inside the container, and fail the workflow if tests fail.
+CI/CD pipelines=Chain jobs with needs, such as test, then build and push, then deploy, so each stage runs only if the previous one passes.
+Deploy Docker applications=Deploy over SSH, to a cloud service or to Kubernetes after the image is pushed. Use environments and secrets.
+Ansible introduction=Ansible automates servers over SSH using YAML playbooks, with no agent to install.
+Ansible Docker modules=The community.docker collection has modules such as docker_container, docker_image, docker_network and docker_compose_v2.
+Install Docker using Ansible=A playbook adds the repository, installs docker-ce, enables the service and adds users to the docker group on all hosts.
+Deploy containers using Ansible=Use docker_container with name, image, ports, volumes and restart_policy to run containers on remote servers.
+Manage Docker Compose using Ansible=Copy the compose file to the server and use the docker_compose_v2 module to bring the stack up or down.
+Automate container deployment=Combine pulling the new image and recreating the container in a playbook, and run it from CI for repeatable releases.
+Terraform introduction=Terraform defines infrastructure as code in HCL. You run init, plan and apply to create it, and it tracks state.
+Docker provider=The kreuzwerker/docker provider lets Terraform manage Docker resources on a host through its API.
+Create Docker containers using Terraform=Declare a docker_container resource with name, image and ports, then run terraform apply.
+Create Docker images=Use docker_image to pull an image, or build one from a context path.
+Manage Docker networks=docker_network resources create networks, and containers attach to them with networks_advanced.
+Manage Docker volumes=docker_volume resources create named volumes, which containers mount with a volumes block.
+Infrastructure automation=Version your Terraform files in Git, review plans, and apply from CI so environments stay identical.
+Introduction to Kubernetes=An open-source system that runs containers across many machines, handling scheduling, scaling, healing and updates.
+Kubernetes architecture=A control plane (API server, scheduler, controller manager, etcd) manages worker nodes that run kubelet, a container runtime and kube-proxy.
+Master and worker nodes=Control plane (master) nodes make decisions and store state. Worker nodes run your application pods.
+Pods=The smallest deployable unit: one or more containers sharing network and storage, usually one app container.
+Deployments=Manage a set of identical pods with rolling updates and rollbacks. You declare the replicas and the image.
+ReplicaSets=Keep a set number of pod copies running. Deployments create and manage them for you.
+Chapter 21: Kubernetes next steps~Services=Give pods a stable IP and DNS name and load balance across them. Types include ClusterIP, NodePort and LoadBalancer.
+ConfigMaps=Store non-secret configuration, such as settings and files, outside the image and inject it as environment variables or files.
+Chapter 21: Kubernetes next steps~Secrets=Store sensitive data such as passwords and tokens, base64-encoded, and mount them or pass them as environment variables. Enable encryption and restrict access.
+Namespaces=Virtual clusters inside a cluster that separate teams or environments, such as dev and prod.
+Persistent Volumes=Cluster storage resources, such as disks or NFS, that outlive pods.
+Persistent Volume Claims=A pod's request for storage of a given size and access mode, which Kubernetes binds to a matching volume.
+Ingress=Routes external HTTP and HTTPS traffic to services by host and path, handled by an ingress controller such as nginx.
+Helm=The Kubernetes package manager. Charts bundle manifests with values so you can install and upgrade apps with one command.
+Kubernetes monitoring=Use metrics-server for basic usage, and Prometheus and Grafana for dashboards and alerts. kubectl top gives a quick check.
+Docker image deployment in Kubernetes=Push the image to a registry, reference it in a Deployment, apply it with kubectl, and expose it with a Service.
+Kubernetes troubleshooting=Use kubectl get pods, describe and logs. Common states are ImagePullBackOff, CrashLoopBackOff and Pending.
+Docker Swarm: init, services, stacks=Swarm is Docker's built-in clustering. docker swarm init creates a cluster, services run replicated tasks and stack deploy uses a compose file.
+Podman vs Docker=Podman is a daemonless, rootless-friendly engine with a mostly compatible CLI. Docker uses a central daemon and has the larger ecosystem.
+Dev Containers in VS Code=A devcontainer.json lets VS Code open your project inside a container, so the whole team shares one development environment.
+Docker Desktop extensions=Add-ons installed in Docker Desktop for tools such as security scanning, logs and database browsers.
+Image size tuning with dive=dive shows each layer's contents and wasted space, so you can trim files and reorder steps to shrink the image.
+Docker interview questions=Practise: VM vs container, CMD vs ENTRYPOINT, COPY vs ADD, image vs container, volumes vs bind mounts, and how to debug a crashing container.`;
+S.split("\n").forEach(l=>{const i=l.indexOf("=");if(!A[l.slice(0,i)])A[l.slice(0,i)]=[l.slice(i+1)]});
+const S2=`OCI standard, containerd and runc :: The Open Container Initiative defines open standards for images and runtimes. Docker uses containerd to manage containers and runc to create them, so images also work in Podman and Kubernetes.
+Client, daemon and REST API flow :: When you type docker run, the CLI sends a REST API call to dockerd over /var/run/docker.sock. The daemon pulls the image if needed, asks containerd and runc to start the container, and returns the result.
+Your first container: hello-world :: Run docker run hello-world. Docker pulls a tiny image, starts a container that prints a message and exits. It proves the client, daemon and registry all work.
+Rootless Docker :: Runs the daemon and containers as a normal user, not root, using user namespaces. A container escape then gives only that user's rights. Install with dockerd-rootless-setuptool.sh install.
+daemon.json settings (data-root, log limits) :: /etc/docker/daemon.json configures the daemon. data-root moves image storage to another disk, and log-opts max-size and max-file stop logs filling the disk. Restart Docker after editing.
+docker context for remote hosts :: A context stores the address of a Docker host. Create one with docker context create remote --docker host=ssh://user@server, then docker context use remote to run commands on that server.
+Lifecycle states: created, running, paused, exited, dead :: created means made but not started, running is active, paused is frozen, exited has stopped, and dead means removal failed. docker ps -a shows the state.
+Exit codes (0, 1, 137, 143) :: 0 means success, 1 means an application error, 137 means killed by SIGKILL (often out of memory) and 143 means stopped by SIGTERM. Read it with docker inspect.
+Auto-clean with --rm :: --rm deletes the container and its anonymous volumes as soon as it exits. Ideal for one-off and test runs.
+Environment variables with -e and --env-file :: -e KEY=value sets one variable, and --env-file .env loads many from a file. Use them for configuration, not for long-term secrets.
+Digests (@sha256) for immutable pulls :: A tag can move, but a digest identifies exact image content. Pull with image@sha256:... to get identical bytes every time. Find it with docker images --digests.
+save, load, export, import :: save writes an image with its layers to a tar and load reads it back, useful for offline servers. export dumps a container's filesystem and import makes a flat image from it, losing history.
+Alpine, slim and distroless bases :: Alpine is a tiny Linux using musl. Slim variants trim Debian. Distroless has only your app and its runtime, with no shell. Smaller bases pull faster and have fewer vulnerabilities, but are harder to debug.
+Exec form vs shell form :: Exec form is a JSON array and runs the program directly as PID 1, so it receives stop signals. Shell form runs through sh -c, which can swallow signals. Prefer exec form for CMD and ENTRYPOINT.
+CMD vs ENTRYPOINT together :: ENTRYPOINT is the fixed program and CMD supplies default arguments. With ENTRYPOINT set to ping and CMD set to localhost, running the image with google.com replaces only the argument.
+COPY --chown and --from :: --chown=user:group sets file ownership while copying, avoiding an extra RUN chown layer. --from=stage copies from an earlier build stage or another image.
+Layer order for cache hits :: Put steps that change rarely, like installing dependencies, before steps that change often, like copying source code. Rebuilds then reuse cached layers and finish quickly.
+Network aliases :: An alias gives a container an extra DNS name on a network, such as --network-alias api. Several containers can share an alias for simple load balancing.
+IPAM, subnets and static IPs :: IP address management sets the subnet and gateway of a network. Create it with --subnet 172.20.0.0/16, then give a container a fixed address with --ip on that user-defined network.
+Debug with nicolaka/netshoot :: A container packed with network tools like curl, dig, tcpdump and nslookup. Attach it to the same network, or share a container's network with --network container:name, to debug.
+--mount vs -v syntax :: -v src:dest is short. --mount type=volume,source=data,target=/data is explicit and clearer, and it errors if a host path is missing instead of creating it.
+Volume drivers (NFS) :: Volume drivers store data remotely. The local driver can mount NFS with --opt type=nfs, so containers on different hosts share the same files.
+Read-only mounts (:ro) :: Adding :ro mounts a volume or bind mount as read-only, for example -v ./conf:/etc/app:ro, so the container cannot change the files.
+.env files and variable interpolation :: Compose reads a .env file next to compose.yaml and substitutes its values into the YAML using the dollar and curly-brace variable syntax. This keeps ports, versions and passwords out of the main file.
+extends, include and YAML anchors :: These reduce repetition. include pulls in other Compose files, extends reuses a service definition, and a YAML anchor (&name) with an alias (*name) repeats a block of settings.
+docker compose watch (live sync) :: With a develop.watch section, docker compose watch syncs changed files into running containers or rebuilds them automatically, speeding up development.
+depends_on with condition: service_healthy :: Makes Compose wait until the dependency's healthcheck passes, not just until its container starts. It prevents apps starting before their database is ready.
+Targets with --target :: docker build --target dev stops at the named stage, so one Dockerfile can produce dev, test and prod images.
+Go example: scratch final image :: Compile a static Go binary in a golang stage, then use FROM scratch and copy only the binary. The final image can be just a few MB.
+Cache mounts :: RUN --mount=type=cache,target=/root/.cache/pip keeps the package cache between builds without adding it to the image, so reinstalling is much faster.
+Multi-platform builds with buildx :: docker buildx build --platform linux/amd64,linux/arm64 builds one image for several CPU types, so it runs on servers and Apple Silicon.
+Remote cache (registry, gha) :: Export the build cache to a registry or the GitHub Actions cache with --cache-to and import it with --cache-from, so CI runners reuse layers.
+Trivy and Docker Scout scanning :: Trivy and Docker Scout scan images for known CVEs and misconfigurations. Run trivy image name or docker scout cves name, and fail CI on high severity.
+--security-opt no-new-privileges :: Stops processes in the container from gaining extra privileges through setuid binaries or similar. A cheap hardening step.
+Never mount docker.sock :: Mounting /var/run/docker.sock gives the container full control of Docker and so of the host. Avoid it, or use a socket proxy or rootless mode.
+CIS Docker Benchmark :: A security checklist from the Center for Internet Security for hosts, daemon, images and containers. Check it automatically with docker-bench-security.
+GitHub Container Registry (ghcr.io) :: GitHub's registry at ghcr.io. Log in with a personal access token or GITHUB_TOKEN and push to ghcr.io/owner/image:tag. Free for public images.
+Harbor :: An open-source enterprise registry with access control, vulnerability scanning, image signing and replication. Self-host it for a private company registry.
+TLS and basic auth for registry:2 :: A plain registry is insecure. Add TLS certificates and htpasswd basic auth through environment variables, or put the registry behind a reverse proxy.
+Loki and Promtail :: Loki stores logs cheaply and Promtail ships container logs to it. Query them in Grafana next to your metrics.
+Alerting with Alertmanager :: Prometheus rules fire alerts, and Alertmanager groups them and sends email, Slack or PagerDuty notifications.
+journalctl -u docker for daemon issues :: Reads the Docker daemon's system log. Use --since and -f to see why the daemon failed to start or a container could not run.
+Conventional commits :: A commit style like feat: add healthcheck or fix: correct port. It keeps history readable and can drive automatic versions and changelogs.
+Branch protection and required checks :: GitHub rules that block direct pushes to main, require pull request reviews and require checks, such as the Docker build, to pass before merging.
+Credentials binding for registry login :: Jenkins withCredentials injects a stored username and password only during a step and hides them in logs, so registry logins stay secret.
+Docker agents in pipelines :: A Jenkins agent can be a Docker container, such as a node:20 image, so each build runs in a clean, reproducible environment.
+Repository secrets :: Encrypted values in GitHub settings, such as DH_TOKEN, used in workflows through the secrets context. They are masked in logs.
+Build cache with type=gha :: cache-from and cache-to with type=gha store Docker layers in the GitHub Actions cache, so later runs build faster.
+Inventory and vault for secrets :: The inventory lists your servers and groups. Ansible Vault encrypts passwords and tokens in files so they can be stored safely in Git.
+State, plan and apply workflow :: terraform plan previews changes, apply executes them, and the state file records what exists. Store state remotely and lock it for teams.
+kubectl basics :: kubectl is the Kubernetes CLI. Common commands are get, describe, logs, apply -f, delete, exec and rollout.
+Local clusters: kind, minikube :: kind runs Kubernetes inside Docker containers and minikube runs a local cluster in a VM or container. Both are good for learning on your laptop.
+Create Ubuntu image :: FROM ubuntu:24.04, RUN apt-get update and install your tools, set CMD to bash, then docker build -t my-ubuntu . and docker run -it my-ubuntu.
+Create Nginx image :: FROM nginx:alpine, COPY your site into /usr/share/nginx/html, build, then run with -p 8080:80.
+Create Python image :: FROM python:3.12-slim, copy requirements and install them, copy the script and set CMD to python app.py.
+Create Node.js image :: FROM node:20-alpine, copy package files, run npm ci, copy the source and set CMD to node server.js.
+Create Flask application image :: Install Flask from requirements.txt, copy app.py, EXPOSE 5000 and run Flask on host 0.0.0.0 so it is reachable from outside the container. The full Dockerfile is in the chapter example.
+Create custom Apache web server image :: FROM httpd:2.4, COPY your pages into /usr/local/apache2/htdocs, build and run with -p 8080:80.
+Connect two containers :: Put both on one user-defined network, then call one from the other by name, for example ping db from the web container.
+Create a custom bridge network :: docker network create mynet, then start containers with --network mynet to get name-based DNS and isolation.
+Connect Nginx with MySQL :: Run mysql and nginx on one network. An app such as PHP in between reaches MySQL at host mysql on port 3306.
+Create a multi-container application :: Run web, app and database containers on one network, or describe them in compose.yaml and start all of them with docker compose up -d.
+Persistent MySQL database :: Mount a named volume at /var/lib/mysql, so tables survive after removing and recreating the container.
+Nginx website data persistence :: Bind mount your site folder to /usr/share/nginx/html, or use a named volume, so content remains after the container is replaced.
+Backup and restore database :: Back up with docker exec db mysqldump into a .sql file, or tar the volume. Restore by piping the file into mysql in a new container.
+Share files between containers :: Mount the same named volume into both containers, or use --volumes-from, and avoid writing the same file at once.`;
+S2.split("\n").forEach(l=>{const i=l.indexOf(" :: ");A[l.slice(0,i)]=[l.slice(i+4)]});
+const D={"Chapter 1: Introduction to Docker":"In short: Docker lets you run apps in isolated containers that share the host kernel, so they start in seconds and behave the same everywhere.","Chapter 2: Docker Installation and Setup":"In short: install Docker Engine from the official repository, start the service, add your user to the docker group, then verify with hello-world.","Chapter 3: Basic Docker Commands":"In short: these commands cover the daily loop: pull an image, run a container, check it, read logs, open a shell, then stop and remove it.","Chapter 4: Container Management":"In short: a container moves through created, running, paused and exited. You control it with run, start, stop and exec, and limit it with restart policies and CPU or memory caps.","Chapter 5: Docker Image Management":"In short: an image is a read-only stack of layers used as a template for containers. You tag it, push it to a registry, and keep it small so it pulls fast.","Chapter 6: Dockerfile: Complete Guide":"In short: a Dockerfile is a text recipe. Each instruction adds a layer, so put rarely changing steps first and run as a non-root USER.","Chapter 7: Docker Network Management":"In short: containers talk over virtual networks. On a custom bridge network they find each other by container name through Docker’s built-in DNS.","Chapter 8: Docker Storage Management":"In short: data inside a container disappears when it is removed. Use volumes for persistent data and bind mounts to share host folders.","Chapter 9: Docker Compose: Beginner to Advanced":"In short: Compose describes a multi-container app in one compose.yaml and starts or stops everything with a single command.","Chapter 10: Multi-Stage Builds":"In short: build in one stage with all the tools, then copy only the result into a small final image. This often cuts size by 80 percent or more.","Chapter 11: Docker BuildKit":"In short: BuildKit is the modern build engine. It builds in parallel, caches smartly and can pass secrets without leaving them in the image.","Chapter 12: Docker Security":"In short: containers are isolated by namespaces and cgroups. Harden them by running non-root, dropping capabilities, scanning images and never exposing docker.sock.","Chapter 13: Docker Registry Management":"In short: a registry stores images. Log in, tag with the registry name, push, then pull anywhere. Use Docker Hub, a private registry:2, or a cloud registry.","Chapter 14: Monitoring Docker":"In short: watch containers with docker stats and logs, then scale up to cAdvisor, Prometheus and Grafana for history and alerts.","Chapter 15: Docker Troubleshooting":"In short: start with docker logs and docker inspect. Most failures are a crashed main process, a wrong port, a permission issue or running out of memory or disk.","Chapter 16: Docker + Git/GitHub":"In short: keep the Dockerfile and compose file in Git so every change is versioned, reviewed in pull requests and buildable by CI.","Chapter 17: Docker + Jenkins":"In short: a Jenkins pipeline checks out code, builds the image, pushes it to a registry and deploys the container automatically.","Chapter 18: Docker + GitHub Actions":"In short: a workflow file in your repo builds and pushes the image on every push, with credentials kept in repository secrets.","Chapter 19: Docker + Ansible":"In short: Ansible installs Docker and deploys containers on many servers from one playbook, safely repeatable each time.","Chapter 20: Docker + Terraform":"In short: Terraform describes containers, networks and volumes as code, then plan and apply create exactly what is declared.","Hands-on projects (15)":"In short: build these in order. Each project combines earlier chapters, from a single Nginx container up to a full CI/CD deployment.","Chapter 21: Kubernetes next steps":"In short: Docker runs containers on one host. Kubernetes runs and heals them across many hosts. Learn it after Docker.","Chapter 22: Swarm, Podman and Cheat Sheet":"In short: Swarm is Docker’s simple built-in clustering, and Podman is a daemonless, Docker-compatible alternative.","12-week learning schedule":"In short: one theme per week. Practise every command in your Ubuntu terminal instead of only reading.","What a DevOps fresher must know":"In short: this checklist is what interviewers expect. Focus on Dockerfile, networking, volumes, Compose and CI/CD."};
+function list(arr,isNew,key){const u=el("ul","t");arr.split("|").forEach(s=>{const l=el("li",isNew?"n":"",s),k=key+s;total++;if(done[k])l.classList.add("on");l.tabIndex=0;l.setAttribute("role","checkbox");
+const tg=()=>{l.classList.toggle("on");l.setAttribute("aria-checked",l.classList.contains("on"));l.classList.contains("on")?done[k]=1:delete done[k];save();upd()};
+const show=()=>{const n=l.nextSibling;if(n&&n.classList.contains("ans")){n.remove();return}const a=A[key+"~"+s]||A[s],x=el("li","ans");x.append(el("div",0,a?a[0]:"The explanation for this topic is not written yet. Ask Claude to add it."));if(a&&a[1])x.append(el("pre",0,a[1]));l.after(x)};
+l.onclick=e=>{if(e.offsetX<30&&e.target===l)tg();else show()};
+l.onkeydown=e=>{if(e.key==" "){e.preventDefault();tg()}else if(e.key=="Enter"){e.preventDefault();show()}};u.append(l)});return u}
+P.forEach((p,i)=>{const h=Math.round(215+i*37)%360,sec=el("section","part");sec.id="p"+i;sec.style.setProperty("--h",h);
+const hd=el("h2",0,p.t);sec.append(hd);
+const a=el("a",0,p.t.replace(/^Part \d+: /,"Part "+(i+1)<10?p.t:p.t));a.textContent=p.t;a.href="#p"+i;a.style.setProperty("--h",h);nav.append(a);
+p.c.forEach(c=>{const d=el("details");const s=el("summary",0,c.t);const cnt=(c.a?c.a.split("|").length:0)+(c.n?c.n.split("|").length:0)+(c.c?c.c.length:0);s.append(el("span",0,cnt+" items"));d.append(s);const b=el("div","body");d.append(b);if(D[c.t])b.append(el("p","sum",D[c.t]));
+if(c.a)b.append(list(c.a,0,c.t));
+if(c.c){const w=el("div","tw"),tb=el("table");if(c.h){const r=el("tr");c.h.forEach(x=>r.append(el("th",0,x)));tb.append(r)}c.c.forEach(r=>{const tr=el("tr",r[2]?"n":"");r.slice(0,2).forEach(x=>tr.append(el("td",0,x)));if(r[2])tr.lastChild.textContent+=" (added)";tb.append(tr)});w.append(tb);b.append(w)}
+if(c.p){b.append(el("h4",0,"Practical"));b.append(list(c.p,0,c.t+"p"))}
+if(c.n){b.append(el("h4",0,"Added topics"));b.append(list(c.n,1,c.t+"n"))}
+if(c.x){b.append(el("h4",0,"Example"));const x=el("div","x"),pr=el("pre",0,c.x),bt=el("button",0,"Copy");bt.onclick=()=>{try{navigator.clipboard.writeText(c.x);bt.textContent="Copied";setTimeout(()=>bt.textContent="Copy",1200)}catch(e){bt.textContent="Select and copy"}};x.append(pr,bt);b.append(x)}
+sec.append(d)});main.append(sec)});
+function upd(){const n=Object.keys(done).length;$("#pt").textContent=n+" of "+total+" topics done";$("#pb").style.width=(total?n/total*100:0)+"%"}
+upd();
+[["What is Docker?","Docker is an open-source platform that packages an app with its libraries and settings into a container image. You can run that image on any machine with Docker installed and get the same result."],["Why do we use Docker?","It removes the ‘works on my machine’ problem, starts in seconds, uses fewer resources than virtual machines, and makes deployment, scaling and CI/CD repeatable."],["What is Containerization?","Containerization runs an app in an isolated user space on the host OS. Each container gets its own filesystem, processes and network, but shares the host kernel."],["What is Virtualization?","Virtualization uses a hypervisor to run several full virtual machines on one physical server. Each VM has its own guest operating system."],["Difference between Virtual Machine and Container","A VM includes a whole OS, takes GBs and minutes to boot, and isolates at the hardware level. A container shares the host kernel, takes MBs and seconds, and isolates at the process level."],["Docker Architecture","The docker CLI (client) sends requests to the Docker daemon (dockerd). The daemon builds images, runs containers via containerd and runc, and pulls or pushes images to a registry."],["Docker Engine","The core runtime: the daemon, the REST API and the CLI. It is what you install on a Linux server."],["Docker Desktop","A desktop app for Windows, macOS and Linux that bundles Engine, Compose, Kubernetes and a GUI. On Windows and macOS it runs Linux containers inside a lightweight VM."],["Docker Hub","The default public registry where official images such as nginx, mysql and python are stored. You can also host your own private repositories there."],["Real-world use cases of Docker","Consistent dev environments, microservices, CI/CD build agents, running databases for testing, packaging legacy apps, and deploying to Kubernetes or cloud services."],["Docker advantages and disadvantages","Advantages: portable, fast, light and easy to automate. Disadvantages: Linux-only kernel sharing, weaker isolation than VMs, persistent data needs care, and the learning curve for networking and security."],["Docker vs Kubernetes","Docker builds and runs containers. Kubernetes orchestrates many containers across many machines, with self-healing, scaling and rolling updates. They work together."]].forEach(([q,a])=>{if(!A[q])A[q]=[a];const d=el("details"),s=el("summary",0,q),b=el("div","body");b.append(el("p",0,a));d.append(s,b)});
+$("#q").oninput=e=>{const v=e.target.value.toLowerCase().trim();document.querySelectorAll(".part").forEach(sec=>{let any=0;sec.querySelectorAll("details").forEach(d=>{const m=!v||d.textContent.toLowerCase().includes(v);d.classList.toggle("none",!m);if(v&&m)d.open=true;any+=m});sec.classList.toggle("none",!any)})};
+let open=false;$("#all").onclick=e=>{open=!open;document.querySelectorAll("details").forEach(d=>d.open=open);e.target.textContent=open?"Collapse all":"Expand all"};
+$("#th").onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark"};
+</script>
+</body>
+</html>
